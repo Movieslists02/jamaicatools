@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const STORAGE_KEY = "jamaicatools-cookie-consent";
-const CONSENT_VERSION = 1;
+import {
+  CONSENT_STORAGE_KEY,
+  CONSENT_VERSION,
+  CONSENT_UPDATED_EVENT,
+  readStoredConsent,
+} from "../../utils/cookiePreferences.js";
 
 const DEFAULT_PREFERENCES = {
   necessary: true,
@@ -25,29 +29,6 @@ function updateGoogleConsent(preferences) {
   });
 }
 
-function readStoredConsent() {
-  try {
-    const storedValue = window.localStorage.getItem(STORAGE_KEY);
-
-    if (!storedValue) {
-      return null;
-    }
-
-    const parsedValue = JSON.parse(storedValue);
-
-    if (
-      parsedValue.version !== CONSENT_VERSION ||
-      !parsedValue.preferences
-    ) {
-      return null;
-    }
-
-    return parsedValue.preferences;
-  } catch {
-    return null;
-  }
-}
-
 function saveConsent(preferences) {
   const value = {
     version: CONSENT_VERSION,
@@ -55,11 +36,15 @@ function saveConsent(preferences) {
     preferences,
   };
 
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+  try {
+    window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(value));
+  } catch {
+    // Honor the current tab's choice even if browser storage is disabled.
+  }
   updateGoogleConsent(preferences);
 
   window.dispatchEvent(
-    new CustomEvent("jamaicatools:consent-updated", {
+    new CustomEvent(CONSENT_UPDATED_EVENT, {
       detail: preferences,
     }),
   );
@@ -71,7 +56,7 @@ function CookieConsent() {
   const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
 
   useEffect(() => {
-    const storedPreferences = readStoredConsent();
+    const storedPreferences = readStoredConsent(window);
 
     if (storedPreferences) {
       setPreferences({
@@ -94,7 +79,7 @@ function CookieConsent() {
 
   useEffect(() => {
     const openPreferences = () => {
-      const storedPreferences = readStoredConsent();
+      const storedPreferences = readStoredConsent(window);
 
       setPreferences({
         ...DEFAULT_PREFERENCES,
@@ -171,7 +156,7 @@ function CookieConsent() {
 
             <p className="mt-3 leading-7 text-slate-600">
               Necessary storage supports security and essential website
-              functions. With your permission, analytics can help us understand
+              functions. With your permission, Google Analytics can help us understand
               website usage and advertising storage can support Google ads.
             </p>
 
@@ -259,7 +244,7 @@ function CookieConsent() {
                 </div>
 
                 <p className="mt-3 text-sm leading-6 text-slate-600">
-                  Helps us understand general usage and improve JamaicaTools.
+                  Allows Google Analytics to count visits to public pages and help us improve JamaicaTools. You can withdraw this choice anytime.
                 </p>
               </label>
 

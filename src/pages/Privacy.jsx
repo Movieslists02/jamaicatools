@@ -3,6 +3,7 @@ import LegalPage from "../components/legal/LegalPage";
 import SEO from "../components/seo/SEO";
 
 const EFFECTIVE_DATE = "August 4, 2026";
+const UPDATED_DATE = "December 30, 2026";
 
 const privacySections = [
   {
@@ -112,8 +113,8 @@ const privacySections = [
     title: "Cookies and Browser Storage",
     paragraphs: [
       "JamaicaTools may use cookies, local storage or similar browser technologies for essential functionality, preferences, security, analytics and service improvement.",
-      "Essential technologies may be required for parts of the website to work correctly. Optional analytics or advertising technologies will be described in the Cookie Policy when implemented.",
-      "You can control cookies through your browser settings. Blocking some technologies may affect website functionality.",
+      "Essential technologies may be required for parts of the website to work correctly. If Google Analytics is enabled, its measurement tag is loaded only after you explicitly allow analytics in the Cookie Settings. Google AdSense is managed separately through advertising preferences and Google consent messaging.",
+      "Google Analytics helps us count visits to public pages, understand referring websites and see general browser, device and usage information. JamaicaTools does not deliberately send calculator inputs, uploaded files, contact-form contents, search queries or URL fragments to Google Analytics. Analytics is separate from advertising, and Google signals and ad personalization signals are disabled for this integration. You may reject or withdraw analytics consent in Cookie Settings in the footer, or manage cookies through your browser.",
     ],
   },
   {
@@ -126,7 +127,7 @@ const privacySections = [
       "Contact-form processing and spam-prevention providers.",
       "Artificial intelligence API providers.",
       "Document and image processing providers.",
-      "Security, monitoring, analytics and error-diagnostic providers.",
+      "Google Analytics for optional website measurement, Google AdSense for advertising, and security, monitoring or error-diagnostic providers.",
       "Professional advisers or authorities where disclosure is legally required.",
     ],
   },
@@ -211,10 +212,21 @@ function Privacy() {
         title="Privacy Policy"
         description="This policy explains what information JamaicaTools may process, why it is used and the choices available to users."
         effectiveDate={EFFECTIVE_DATE}
-        updatedDate={EFFECTIVE_DATE}
+        updatedDate={UPDATED_DATE}
         notice="Please do not submit passwords, banking credentials, private authentication keys or unnecessary highly sensitive information through JamaicaTools."
         sections={privacySections}
       >
+        <p className="mt-8 leading-7 text-slate-700">
+          To learn how Google handles information when you use websites that
+          use its services, read{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            className="font-semibold text-green-700 hover:text-green-800 hover:underline"
+          >
+            How Google uses information from sites or apps that use its services
+          </a>.
+        </p>
+
         <div className="mt-14 rounded-3xl border border-green-200 bg-green-50 p-7 sm:p-8">
           <h2 className="text-2xl font-bold text-slate-900">
             Need to make a privacy request?

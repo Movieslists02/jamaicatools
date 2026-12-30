@@ -3,6 +3,7 @@ import LegalPage from "../components/legal/LegalPage";
 import SEO from "../components/seo/SEO";
 
 const EFFECTIVE_DATE = "August 4, 2026";
+const UPDATED_DATE = "December 30, 2026";
 
 const cookieSections = [
   {
@@ -32,7 +33,7 @@ const cookieSections = [
       "Remembering interface or display preferences.",
       "Maintaining temporary tool settings during a browser session.",
       "Supporting security and abuse-prevention functions.",
-      "Remembering consent choices when a cookie-consent system is introduced.",
+      "Remembering your choices in the JamaicaTools cookie-consent system.",
       "Supporting future features such as favourite or recently used tools.",
     ],
   },
@@ -57,14 +58,14 @@ const cookieSections = [
         title: "Analytics technologies",
         paragraphs: [
           "Analytics technologies can help measure visits, page performance, traffic sources, general device information and how users interact with the platform.",
-          "JamaicaTools may introduce an analytics service in the future. When required, non-essential analytics technologies should not be activated until the appropriate notice or consent is provided.",
+          "When Google Analytics is enabled, JamaicaTools loads its measurement tag only after you explicitly allow Analytics in Cookie Settings. It measures visits to known public pages, not pages with URL queries or fragments; the integration does not intentionally send tool inputs, uploaded files or contact-form contents. Google Analytics may use first-party identifiers such as _ga and _ga_<stream identifier> to distinguish visits. You can withdraw analytics consent at any time.",
         ],
       },
       {
         title: "Advertising technologies",
         paragraphs: [
-          "Advertising technologies may be used in the future to display, measure or personalize advertisements and to limit how often an advertisement appears.",
-          "Third-party advertising providers may use cookies or similar identifiers according to their own policies. JamaicaTools will update this policy and provide suitable controls before enabling advertising technologies where required.",
+          "JamaicaTools has a Google AdSense tag for advertising. Advertising technologies may display, measure or personalize advertisements and limit how often an advertisement appears if ad serving is available.",
+          "Google offers its own consent messaging where required. Advertising preferences are managed separately from the optional Google Analytics measurement integration.",
         ],
       },
     ],
@@ -80,7 +81,7 @@ const cookieSections = [
       "OpenAI or another configured AI provider for AI Studio requests.",
       "Document and image-processing providers used by particular tools.",
       "Security, monitoring, performance or error-diagnostic services.",
-      "Analytics or advertising providers if those services are introduced later.",
+      "Google Analytics for optional audience measurement, and Google AdSense for advertising.",
     ],
   },
   {
@@ -132,8 +133,8 @@ const cookieSections = [
   {
     title: "Consent and Preference Controls",
     paragraphs: [
-      "JamaicaTools currently aims to limit unnecessary browser tracking. A dedicated consent banner or preference centre may be introduced when optional analytics, advertising or other non-essential technologies are enabled.",
-      "Where consent is legally required, JamaicaTools intends to provide a way to accept, reject or manage relevant non-essential technologies.",
+      "Cookie Settings in the website footer lets you accept, reject or change optional analytics and advertising preferences. Rejecting analytics keeps the Google Analytics integration disabled and does not prevent you from using the tools.",
+      "On withdrawal of analytics permission the integration stops sending new page-view events, disables the Google Analytics destination and attempts to remove its first-party cookies.",
       "Withdrawing consent will not affect processing that was lawful before the preference was changed.",
     ],
   },
@@ -183,8 +184,8 @@ function CookiePolicy() {
         title="Cookie Policy"
         description="This policy explains how cookies and similar browser technologies may be used when you visit or interact with JamaicaTools."
         effectiveDate={EFFECTIVE_DATE}
-        updatedDate={EFFECTIVE_DATE}
-        notice="JamaicaTools has not yet introduced a full advertising or behavioural-analytics system. This policy also explains how those technologies will be handled if they are enabled later."
+        updatedDate={UPDATED_DATE}
+        notice="Analytics is optional. You can manage your preferences at any time using Cookie Settings in the footer. Google Advertising consent is handled separately."
         sections={cookieSections}
       >
         <div className="mt-14 rounded-3xl border border-green-200 bg-green-50 p-7 sm:p-8">
