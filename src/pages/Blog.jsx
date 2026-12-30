@@ -63,7 +63,7 @@ function Blog() {
         ]}
       />
 
-      <main>
+      <div>
         <section className="border-b border-slate-200 bg-slate-50 py-16 sm:py-20">
           <div className="mx-auto max-w-5xl px-4 text-center">
             <p className="text-sm font-bold uppercase tracking-wider text-green-700">
@@ -198,7 +198,7 @@ function Blog() {
             </section>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

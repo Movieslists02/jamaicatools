@@ -99,11 +99,11 @@ function NotFound() {
               </Link>
 
               <Link
-                to="/tools/ai-writer"
+                to="/tools/image-resizer"
                 className="rounded-2xl border border-slate-200 p-5 transition hover:border-green-300 hover:bg-green-50"
               >
                 <p className="font-bold text-slate-900">
-                  AI Studio
+                  Image Resizer
                 </p>
 
                 <p className="mt-2 text-sm leading-6 text-slate-600">

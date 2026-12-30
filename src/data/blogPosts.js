@@ -9,7 +9,7 @@ const blogPosts = [
     icon: "💵",
     author: "JamaicaTools Team",
     publishedAt: "2026-08-05",
-    updatedAt: "2026-08-27",
+    updatedAt: "2026-12-29",
     readingTime: 6,
     featured: true,
     popular: true,
@@ -57,6 +57,14 @@ const blogPosts = [
           "Pension or retirement-plan contributions where applicable",
           "Health or insurance deductions",
           "Loan, salary-advance or other employer-authorized deductions",
+        ],
+      },
+      {
+        heading: "Worked 2026 Jamaican payroll estimate",
+        paragraphs: [
+          "For J$300,000 gross per month, assume 12 equal months, eligibility for the full Jamaican resident allowance, and no other exemptions or deductions. Annual gross income is J$3,600,000. Employee NIS of J$108,000 is deductible before PAYE; the chargeable amount is J$3,492,000.",
+          "The 2026 calendar-year tax-free allowance of J$1,876,614 leaves J$1,615,386 subject to 25% income tax. Estimated yearly PAYE is J$403,846.50, NHT is J$72,000 and education tax is J$78,570. This gives J$2,937,583.50 annual net pay, approximately J$244,798.63 averaged monthly. Confirm actual payroll deductions with your employer.",
+          "Tax Administration Jamaica announced the April 1, 2026 increase in the tax-free allowance. The annual calendar-year calculation differs from the full-year equivalent of the new rate. The salary calculator provides a separate scheduled 2027 estimate."
         ],
       },
       {
@@ -134,7 +142,7 @@ const blogPosts = [
     icon: "📄",
     author: "JamaicaTools Team",
     publishedAt: "2026-08-05",
-    updatedAt: "2026-08-27",
+    updatedAt: "2026-12-29",
     readingTime: 6,
     featured: true,
     popular: true,
@@ -222,7 +230,7 @@ const blogPosts = [
         heading: "Do not sacrifice readability just to reach the smallest size",
         paragraphs: [
           "The smallest possible PDF is not automatically the best PDF. A document that meets a file-size requirement but cannot be read clearly may be unusable.",
-          "Aim for a practical balance: small enough to upload or share, but clear enough for its intended purpose. JamaicaTools' PDF compression and related PDF tools can help with this workflow directly in your browser.",
+          "Aim for a practical balance: small enough to upload or share, but clear enough for its intended purpose. JamaicaTools can create an image-only compressed copy if the result is smaller. Avoid that method for searchable or accessible documents, forms and signed records.",
         ],
       },
     ],
@@ -251,7 +259,6 @@ const blogPosts = [
     relatedTools: [
       "image-converter",
       "image-compressor",
-      "background-remover",
     ],
     sections: [
       {
@@ -360,7 +367,7 @@ const blogPosts = [
       "marketing content",
       "jamaica business",
     ],
-    relatedTools: ["ai-writer"],
+    relatedTools: [],
     sections: [
       {
         heading: "Where AI writing tools can actually help a small business",
@@ -449,7 +456,7 @@ const blogPosts = [
         paragraphs: [
           "AI writing tools can make a small team more productive, but responsibility remains with the people using the output.",
           "For legal, financial, tax, medical, employment or other high-impact matters, generated writing should not be treated as professional advice. Use qualified guidance where it is required.",
-          "JamaicaTools AI Writer can help with drafting, rewriting and summarizing, but the final review should remain human.",
+          "AI writing services can help with drafting, rewriting and summarizing, but the final review should remain human.",
         ],
       },
     ],

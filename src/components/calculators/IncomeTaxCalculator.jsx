@@ -10,12 +10,12 @@ import ResultCard from "../common/ResultCard";
 import ToolDisclaimer from "../common/ToolDisclaimer";
 import { calculateIncomeTax } from "../../utils/payrollCalculator";
 import {
-  ANNUAL_TAX_FREE_THRESHOLD,
   UPPER_TAX_BRACKET_START,
 } from "../../constants/jamaicaPayroll";
 
 function IncomeTaxCalculator() {
   const [income, setIncome] = useState("");
+  const [year, setYear] = useState("2026");
   const [period, setPeriod] = useState("annual");
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
@@ -55,7 +55,7 @@ function IncomeTaxCalculator() {
             ? enteredIncome * 52
             : enteredIncome;
 
-    const taxResult = calculateIncomeTax(annualIncome);
+    const taxResult = calculateIncomeTax(annualIncome, year);
 
     setError("");
     setResult(taxResult);
@@ -65,7 +65,7 @@ function IncomeTaxCalculator() {
     <CalculatorShell title="Jamaica Income Tax Calculator">
       <CalculatorHeader
         title="🇯🇲 Income Tax Estimate"
-        subtitle="Estimate Jamaican income tax based on your annualised income."
+        subtitle="Estimate Jamaican income tax on chargeable income before the tax-free allowance."
       />
 
       <form
@@ -96,7 +96,7 @@ function IncomeTaxCalculator() {
             />
 
             <p className="mt-2 text-xs text-slate-500">
-              Enter your income before income tax.
+              Enter chargeable income after allowable deductions such as NIS, before applying the tax-free allowance. Use Salary Calculator for gross employment pay.
             </p>
           </div>
 
@@ -126,6 +126,12 @@ function IncomeTaxCalculator() {
           </div>
         </div>
 
+        <label className="mt-4 block font-semibold" htmlFor="tax-year">Tax year</label>
+        <select id="tax-year" value={year} onChange={event => {setYear(event.target.value);clearResults();}} className="mt-2 h-14 w-full rounded-xl border px-4">
+          <option value="2026">2026 calendar year</option>
+          <option value="2027">2027 planned calendar-year rates</option>
+        </select>
+        <p className="mt-2 text-xs text-slate-500">2027 uses the scheduled April increase. Confirm final rules with TAJ before relying on the estimate.</p>
         <CalculatorActions
           onReset={resetCalculator}
           calculateLabel="Calculate Income Tax"
@@ -170,7 +176,7 @@ function IncomeTaxCalculator() {
               },
               {
                 label: "Tax-Free Threshold",
-                value: formatCurrency(ANNUAL_TAX_FREE_THRESHOLD),
+                value: formatCurrency(result.threshold),
               },
               {
                 label: "Taxable Income",
@@ -212,7 +218,7 @@ function IncomeTaxCalculator() {
                 <span>Tax-free portion</span>
                 <strong className="text-right">
                   {formatCurrency(
-                    Math.min(result.annualIncome, ANNUAL_TAX_FREE_THRESHOLD),
+                    Math.min(result.annualIncome, result.threshold),
                   )}
                 </strong>
               </div>
@@ -221,7 +227,7 @@ function IncomeTaxCalculator() {
                 <span>Income taxed at 25%</span>
                 <strong className="text-right">
                   {formatCurrency(
-                    Math.min(result.taxableIncome, UPPER_TAX_BRACKET_START),
+                    Math.min(result.taxableIncome, UPPER_TAX_BRACKET_START - result.threshold),
                   )}
                 </strong>
               </div>
@@ -230,7 +236,7 @@ function IncomeTaxCalculator() {
                 <span>Income taxed at 30%</span>
                 <strong className="text-right">
                   {formatCurrency(
-                    Math.max(result.taxableIncome - UPPER_TAX_BRACKET_START, 0),
+                    Math.max(result.taxableIncome - (UPPER_TAX_BRACKET_START - result.threshold), 0),
                   )}
                 </strong>
               </div>

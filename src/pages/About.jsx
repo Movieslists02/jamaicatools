@@ -68,10 +68,10 @@ const categories = [
   },
   {
     icon: FiMonitor,
-    title: "AI Tools",
+    title: "Health Calculator",
     description:
-      "Generate, rewrite, summarize and improve content with responsible AI-powered tools.",
-    query: "ai",
+      "Estimate adult body mass index and understand its limitations.",
+    query: "BMI",
   },
 ];
 

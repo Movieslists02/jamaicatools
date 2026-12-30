@@ -1,3 +1,5 @@
+import tools from "../src/data/tools.js";
+import {activeToolSlugs} from "../src/data/toolAvailability.js";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -35,9 +37,7 @@ function fail(message) {
   errors.push(message);
 }
 
-const toolSlugs = [
-  ...toolsSource.matchAll(/slug:\s*"([^"]+)"/g),
-].map((match) => match[1]);
+const toolSlugs = tools.map(tool => tool.slug);
 
 const richToolSlugs = [
   ...toolContentSource.matchAll(/^  "([^"]+)": \{/gm),
@@ -66,10 +66,10 @@ const publicRoutes = [
   "/ai-policy",
 ];
 
-if (toolSlugs.length === 37) {
-  pass("37 tools are registered.");
+if (toolSlugs.length === activeToolSlugs.length) {
+  pass(`${toolSlugs.length} publicly available tools are registered.`);
 } else {
-  fail(`Expected 37 tools but found ${toolSlugs.length}.`);
+  fail(`Expected ${activeToolSlugs.length} tools but found ${toolSlugs.length}.`);
 }
 
 const missingRichTools = toolSlugs.filter(
@@ -311,7 +311,7 @@ if (errors.length > 0) {
 console.log("\nSummary");
 console.log("-------");
 console.log(`Tools: ${toolSlugs.length}`);
-console.log(`Rich tool pages: ${richToolSlugs.length}`);
+console.log(`Rich public tool pages: ${toolSlugs.filter(slug => richToolSlugs.includes(slug)).length}`);
 console.log(`Blog articles: ${blogSlugs.length}`);
 console.log(`Sitemap URLs: ${sitemapUrls.length}`);
 console.log(`Warnings: ${warnings.length}`);

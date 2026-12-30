@@ -14,8 +14,8 @@ const popularTools = [
     path: "/tools/merge-pdf",
   },
   {
-    name: "AI Studio",
-    path: "/tools/ai-writer",
+    name: "Image Resizer",
+    path: "/tools/image-resizer",
   },
 ];
 
@@ -33,8 +33,8 @@ const toolCategories = [
     path: "/tools?category=Image%20Tools",
   },
   {
-    name: "AI Tools",
-    path: "/tools?category=AI%20Tools",
+    name: "Health",
+    path: "/tools?category=Health",
   },
 ];
 
@@ -138,8 +138,7 @@ function Footer() {
             </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-600">
-              Free online calculators, PDF tools, image utilities, AI
-              resources and practical guides for Jamaica and the Caribbean.
+              Free online calculators, PDF tools, image utilities and practical guides for Jamaica and the Caribbean.
             </p>
 
             <Link
@@ -184,8 +183,7 @@ function Footer() {
             </button>
           </div>
 
-          <p className="inline-fle
-          x items-center gap-1.5">
+          <p className="inline-flex items-center gap-1.5">
             <span>Built by</span>
 
             <a

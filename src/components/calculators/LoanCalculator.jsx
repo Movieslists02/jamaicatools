@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { calculateLoanRepayment } from "../../utils/loanCalculator";
 import ResultCard from "../common/ResultCard";
 import CalculatorShell from "../common/CalculatorShell";
 import CalculatorHeader from "../common/CalculatorHeader";
@@ -53,54 +54,19 @@ function LoanCalculator() {
     const annualRate = parseFloat(interest);
     const termYears = parseFloat(years);
 
-    if (
-  isNaN(principal) ||
-  isNaN(annualRate) ||
-  isNaN(termYears) ||
-  principal <= 0 ||
-  annualRate <= 0 ||
-  termYears <= 0
-) {
-  clearResults();
-  setError("Please enter a valid loan amount, interest rate, and loan term.");
-  return;
-}
-
-    const monthlyRate = annualRate / 100 / 12;
-    const monthlyPayments = termYears * 12;
-    const x = Math.pow(1 + monthlyRate, monthlyPayments);
-    const monthly = (principal * monthlyRate * x) / (x - 1);
-
-    let payment = monthly;
-    let numberOfPayments = monthlyPayments;
-    let periodInterestRate = monthlyRate;
-
-    if (frequency === "fortnightly") {
-      payment = (monthly * 12) / 26;
-      numberOfPayments = termYears * 26;
-      periodInterestRate = annualRate / 100 / 26;
+    try {
+      const result = calculateLoanRepayment(principal, annualRate, termYears, frequency);
+      setError("");
+      setPaymentAmount(result.payment);
+      setTotalPayment(result.total);
+      setTotalInterest(result.interestPaid);
+      setFirstInterest(result.firstInterest);
+      setFirstPrincipal(result.firstPrincipal);
+      setFirstBalance(result.remainingBalance);
+    } catch (error) {
+      clearResults();
+      setError(error.message);
     }
-
-    if (frequency === "weekly") {
-      payment = (monthly * 12) / 52;
-      numberOfPayments = termYears * 52;
-      periodInterestRate = annualRate / 100 / 52;
-    }
-
-    const total = payment * numberOfPayments;
-    const interestPaid = total - principal;
-
-    const firstInterestAmount = principal * periodInterestRate;
-    const firstPrincipalAmount = payment - firstInterestAmount;
-    const remainingBalance = principal - firstPrincipalAmount;
-
-    setError("");
-    setPaymentAmount(payment);
-    setTotalPayment(total);
-    setTotalInterest(interestPaid);
-    setFirstInterest(firstInterestAmount);
-    setFirstPrincipal(firstPrincipalAmount);
-    setFirstBalance(remainingBalance);
   };
 
   const paymentLabel =

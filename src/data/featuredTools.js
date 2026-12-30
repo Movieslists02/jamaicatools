@@ -1,10 +1,1 @@
-const featuredToolSlugs = [
-  "loan-calculator",
-  "salary-calculator",
-  "bmi-calculator",
-  "background-remover",
-  "pdf-to-word",
-  "ai-writer",
-];
-
-export default featuredToolSlugs;
+export default ["loan-calculator","salary-calculator","bmi-calculator","image-resizer","merge-pdf","image-compressor"];

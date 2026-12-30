@@ -1,4 +1,6 @@
-const tools = [
+import { activeToolSlugs } from "./toolAvailability.js";
+
+export const registeredTools = [
   {
     id: 1,
     slug: "loan-calculator",
@@ -1061,4 +1063,10 @@ seoDescription:
   },
 ];
 
+const tools = registeredTools.filter(tool => activeToolSlugs.includes(tool.slug)).map(tool => ({
+  ...tool,
+  relatedTools: (tool.relatedTools || []).filter(slug => activeToolSlugs.includes(slug)),
+  ...(tool.slug === "compress-pdf" ? {description:"Create a smaller image-only PDF copy when possible. Selectable text and links are removed.",seoDescription:"Create an image-only compressed PDF copy in your browser; results depend on the original document."} : {}),
+  ...(tool.slug === "sign-pdf" ? {title:"Add a Typed Name to PDF",description:"Add a typed name to the last page, not a certified digital signature.",seoTitle:"Add a Typed Name to PDF",seoDescription:"Add a visible typed name to a PDF without uploading it."} : {}),
+}));
 export default tools;

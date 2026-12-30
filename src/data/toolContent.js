@@ -1,3 +1,5 @@
+import { getFileGuide } from "./fileToolGuides.js";
+import { payrollSources } from "./payrollSources.js";
 const toolContent = {
   "salary-calculator": {
     reviewedDate: "August 27, 2026",
@@ -2272,7 +2274,16 @@ const toolContent = {
 };
 
 export function getToolContent(slug) {
-  return toolContent[slug] ?? null;
+  const fileGuide=getFileGuide(slug);
+  if(fileGuide)return fileGuide;
+  const content=toolContent[slug];
+  if(["salary-calculator","income-tax-calculator","nis-calculator"].includes(slug) && content) {
+    return {...content,reviewedDate:"December 29, 2026",sources:payrollSources,sections:[...content.sections,{heading:"Tax-year assumptions",paragraphs:["For 2026 the full calendar-year tax-free amount is J$1,876,614. The scheduled 2027 allowance is J$1,978,212, incorporating the expected April increase. These are annual estimates for eligible Jamaican tax residents, not actual monthly withholding.","For the salary estimate, NIS is deducted before PAYE; 25% applies to chargeable income above the allowance up to J$6 million, and 30% to the excess. Additional personal deductions and exemptions are not modelled."]}],...(slug==="salary-calculator"?{example:{title:"2026 worked example: J$300,000 gross monthly",paragraphs:["Annual gross is J$3,600,000. Estimated employee NIS is J$108,000. Chargeable income is J$3,492,000; subtract J$1,876,614 and apply 25% for annual PAYE of J$403,846.50.","Annual NHT is J$72,000 and education tax J$78,570. Estimated net pay is J$2,937,583.50 per year, or approximately J$244,798.63 monthly. The actual payslip can differ by period and deductions."]}}:{})};
+  }
+  if(slug==="currency-converter" && content) {
+    return {...content,reviewedDate:"December 29, 2026",sources:[{name:"Bank of Jamaica: eGATE weighted-average foreign-exchange rates",url:"https://egate.boj.org.jm/egate/"}],sections:[...content.sections,{heading:"Use a Jamaican bank or cambio quote",paragraphs:["The Bank of Jamaica publishes separate average buying and selling rates for major currencies. These are market references, not a promise of the rate a particular provider will offer. If you exchange USD for JMD, use the provider's USD buying rate; if you purchase USD with JMD, use its USD selling rate in the proper direction.","Enter the provider's quote in the optional reference-rate field. For a USD-to-JMD conversion, enter Jamaican dollars per US dollar. Check all fees and whether they are charged before or after conversion. A manually entered rate remains usable even if an external rate service is unavailable."]}],example:{title:"Compare two hypothetical USD-to-JMD quotes",paragraphs:["Provider A offers J$158 per US$1 and charges no fixed conversion fee. Provider B offers J$159 per US$1 but charges J$300 after conversion. For US$100, A would deliver J$15,800; B would deliver J$15,600. These are illustrative rates, not current offers. The higher advertised rate need not produce the larger payout."]}};
+  }
+  return content ?? null;
 }
 
 export default toolContent;

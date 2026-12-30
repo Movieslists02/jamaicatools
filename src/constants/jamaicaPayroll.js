@@ -15,3 +15,6 @@ export const NHT_EMPLOYEE_RATE = 0.02;
 export const EDUCATION_TAX_EMPLOYEE_RATE = 0.0225;
 
 export const NHT_RATE = 0.02;
+
+// Calendar-year allowance, including the April threshold changes.
+export const ANNUAL_THRESHOLDS = Object.freeze({2026:1876614,2027:1978212});

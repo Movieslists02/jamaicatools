@@ -79,7 +79,7 @@ function BlogPost() {
         </script>
       </Helmet>
 
-      <main>
+      <div>
         <article>
           <header className="border-b border-slate-200 bg-slate-50 py-14 sm:py-20">
             <div className="mx-auto max-w-4xl px-4">
@@ -265,7 +265,7 @@ function BlogPost() {
         </article>
 
         <RelatedPosts posts={relatedPosts} />
-      </main>
+      </div>
     </>
   );
 }

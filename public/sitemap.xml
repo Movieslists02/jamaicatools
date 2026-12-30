@@ -91,11 +91,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jamaicatools.com/tools/background-remover</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://jamaicatools.com/tools/image-compressor</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -151,26 +146,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jamaicatools.com/tools/pdf-to-word</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jamaicatools.com/tools/word-to-pdf</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jamaicatools.com/tools/protect-pdf</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jamaicatools.com/tools/unlock-pdf</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://jamaicatools.com/tools/rotate-pdf</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -191,16 +166,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jamaicatools.com/tools/ocr-pdf</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jamaicatools.com/tools/repair-pdf</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jamaicatools.com/tools/sign-pdf</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -211,37 +176,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jamaicatools.com/tools/pdf-to-excel</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jamaicatools.com/tools/excel-to-pdf</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jamaicatools.com/tools/pdf-to-powerpoint</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jamaicatools.com/tools/powerpoint-to-pdf</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://jamaicatools.com/tools/watermark-pdf</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jamaicatools.com/tools/pdf-to-text</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jamaicatools.com/tools/ai-writer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -15,8 +15,8 @@ function CTA() {
         </h2>
 
         <p className="mx-auto mt-6 max-w-3xl text-lg text-green-100">
-          Save time with calculators, converters, AI tools,
-          PDF utilities, business resources, and productivity tools
+          Save time with calculators, converters,
+          PDF utilities, and practical productivity tools
           built specifically for Jamaica and the Caribbean.
         </p>
 

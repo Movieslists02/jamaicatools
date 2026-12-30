@@ -9,6 +9,45 @@
   status = 200
 
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/tools/finance"
+  to = "/tools?category=Finance"
+  status = 301
+
+[[redirects]]
+  from = "/tools/calculators"
+  to = "/tools?category=Finance"
+  status = 301
+
+[[redirects]]
+  from = "/tools/pdf"
+  to = "/tools?category=PDF%20Tools"
+  status = 301
+
+[[redirects]]
+  from = "/tools/images"
+  to = "/tools?category=Image%20Tools"
+  status = 301
+
+# Legacy aliases identified in the November Search Console export.
+[[redirects]]
+  from = "/tools/image"
+  to = "/tools?category=Image%20Tools"
+  status = 301
+
+[[redirects]]
+  from = "/tools/bmi"
+  to = "/tools/bmi-calculator"
+  status = 301
+
+[[redirects]]
+  from = "/tools/loan"
+  to = "/tools/loan-calculator"
+  status = 301
+
+[[redirects]]
+  from = "/tools/currency"
+  to = "/tools/currency-converter"
+  status = 301
+
+# No SPA catch-all: every public route has its own static HTML file.
+# Netlify's native 404 handler uses dist/404.html for absent URLs.

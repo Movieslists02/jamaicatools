@@ -9,11 +9,11 @@ function Hero() {
         </p>
 
         <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-slate-900 md:text-6xl">
-          The Caribbean&apos;s Smartest Free Online Tools
+          Free Online Tools for Jamaica &amp; the Caribbean
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-          Calculate, convert, compress, generate, and learn with free online
+          Calculate, convert, compress, and learn with free online
           tools built for everyday people, students, workers, creators, and
           businesses.
         </p>

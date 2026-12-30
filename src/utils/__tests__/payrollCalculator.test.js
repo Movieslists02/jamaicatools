@@ -28,12 +28,12 @@ describe("Payroll Calculator", () => {
   it("calculates J$300,000 monthly salary", () => {
     const payroll = calculatePayroll(300000 * 12);
 
-    expect(payroll.paye).toBeCloseTo(430846.5, 2);
+    expect(payroll.paye).toBeCloseTo(403846.5, 2);
     expect(payroll.nis).toBeCloseTo(108000, 2);
     expect(payroll.nht).toBeCloseTo(72000, 2);
     expect(payroll.educationTax).toBeCloseTo(78570, 2);
-    expect(payroll.totalDeductions).toBeCloseTo(689416.5, 2);
-    expect(payroll.netPay).toBeCloseTo(2910583.5, 2);
+    expect(payroll.totalDeductions).toBeCloseTo(662416.5, 2);
+    expect(payroll.netPay).toBeCloseTo(2937583.5, 2);
   });
 
   it("calculates J$25,000 weekly salary", () => {
@@ -51,12 +51,18 @@ describe("Payroll Calculator", () => {
  it("calculates J$6,000,000 annual salary", () => {
   const payroll = calculatePayroll(6000000);
 
-  expect(payroll.paye).toBeCloseTo(1030846.5, 2);
+  expect(payroll.paye).toBeCloseTo(993346.5, 2);
   expect(payroll.nis).toBeCloseTo(150000, 2);
   expect(payroll.nht).toBeCloseTo(120000, 2);
   expect(payroll.educationTax).toBeCloseTo(131625, 2);
-  expect(payroll.totalDeductions).toBeCloseTo(1432471.5, 2);
-  expect(payroll.netPay).toBeCloseTo(4567528.5, 2);
+  expect(payroll.totalDeductions).toBeCloseTo(1394971.5, 2);
+  expect(payroll.netPay).toBeCloseTo(4605028.5, 2);
 });
 
+});
+it("uses the planned calendar-year 2027 threshold",()=>{
+  expect(calculatePayroll(3600000,2027).paye).toBeCloseTo(378447,2);
+});
+it("applies the upper band above six million chargeable income",()=>{
+  expect(calculatePayroll(7150000,2026).paye).toBeCloseTo(1330846.5,2);
 });

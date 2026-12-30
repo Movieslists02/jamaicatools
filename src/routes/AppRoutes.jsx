@@ -2,21 +2,22 @@ import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 
-const Home = lazy(() => import("../pages/Home"));
-const Tools = lazy(() => import("../pages/Tools"));
-const ToolDetails = lazy(() => import("../pages/ToolDetails"));
-const Blog = lazy(() => import("../pages/Blog"));
-const BlogPost = lazy(() => import("../pages/BlogPost"));
-const About = lazy(() => import("../pages/About"));
-const Contact = lazy(() => import("../pages/Contact"));
-const FAQ = lazy(() => import("../pages/FAQ"));
-const Privacy = lazy(() => import("../pages/Privacy"));
-const Terms = lazy(() => import("../pages/Terms"));
-const CookiePolicy = lazy(() => import("../pages/CookiePolicy"));
-const Disclaimer = lazy(() => import("../pages/Disclaimer"));
-const Accessibility = lazy(() => import("../pages/Accessibility"));
-const AIUsagePolicy = lazy(() => import("../pages/AIUsagePolicy"));
-const NotFound = lazy(() => import("../pages/NotFound"));
+
+const LazyHome = lazy(() => import("../pages/Home"));
+const LazyTools = lazy(() => import("../pages/Tools"));
+const LazyToolDetails = lazy(() => import("../pages/ToolDetails"));
+const LazyBlog = lazy(() => import("../pages/Blog"));
+const LazyBlogPost = lazy(() => import("../pages/BlogPost"));
+const LazyAbout = lazy(() => import("../pages/About"));
+const LazyContact = lazy(() => import("../pages/Contact"));
+const LazyFAQ = lazy(() => import("../pages/FAQ"));
+const LazyPrivacy = lazy(() => import("../pages/Privacy"));
+const LazyTerms = lazy(() => import("../pages/Terms"));
+const LazyCookiePolicy = lazy(() => import("../pages/CookiePolicy"));
+const LazyDisclaimer = lazy(() => import("../pages/Disclaimer"));
+const LazyAccessibility = lazy(() => import("../pages/Accessibility"));
+const LazyAIUsagePolicy = lazy(() => import("../pages/AIUsagePolicy"));
+const LazyNotFound = lazy(() => import("../pages/NotFound"));
 
 function PageLoader() {
   return (
@@ -39,7 +40,23 @@ function PageLoader() {
   );
 }
 
-function AppRoutes() {
+function AppRoutes({ pages = {} }) {
+  const Home = pages.Home || LazyHome;
+  const Tools = pages.Tools || LazyTools;
+  const ToolDetails = pages.ToolDetails || LazyToolDetails;
+  const Blog = pages.Blog || LazyBlog;
+  const BlogPost = pages.BlogPost || LazyBlogPost;
+  const About = pages.About || LazyAbout;
+  const Contact = pages.Contact || LazyContact;
+  const FAQ = pages.FAQ || LazyFAQ;
+  const Privacy = pages.Privacy || LazyPrivacy;
+  const Terms = pages.Terms || LazyTerms;
+  const CookiePolicy = pages.CookiePolicy || LazyCookiePolicy;
+  const Disclaimer = pages.Disclaimer || LazyDisclaimer;
+  const Accessibility = pages.Accessibility || LazyAccessibility;
+  const AIUsagePolicy = pages.AIUsagePolicy || LazyAIUsagePolicy;
+  const NotFound = pages.NotFound || LazyNotFound;
+
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>

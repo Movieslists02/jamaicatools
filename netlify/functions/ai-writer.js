@@ -173,6 +173,12 @@ function createStandardInput({
 }
 
 export default async function handler(request) {
+  // The corresponding public tool is archived in this release. Do not consume
+  // paid API credits until the owner explicitly restores and tests the service.
+  if (process.env.JAMAICATOOLS_AI_ENABLED !== "true") {
+    return jsonResponse(503, {error:"AI Studio is not available in this release."});
+  }
+
   if (request.method !== "POST") {
     return jsonResponse(405, {
       error: "Method not allowed.",

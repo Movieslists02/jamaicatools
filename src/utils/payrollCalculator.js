@@ -1,5 +1,5 @@
 import {
-  ANNUAL_TAX_FREE_THRESHOLD,
+  ANNUAL_THRESHOLDS,
   UPPER_TAX_BRACKET_START,
   STANDARD_INCOME_TAX_RATE,
   UPPER_INCOME_TAX_RATE,
@@ -11,14 +11,18 @@ import {
   EDUCATION_TAX_EMPLOYEE_RATE,
 } from "../constants/jamaicaPayroll";
 
-export function calculateIncomeTax(annualIncome) {
-  const taxableIncome = Math.max(annualIncome - ANNUAL_TAX_FREE_THRESHOLD, 0);
+export function calculateIncomeTax(annualIncome, year = 2026) {
+  const threshold = ANNUAL_THRESHOLDS[year];
+  if (!threshold) throw new Error("Unsupported tax year");
+  const taxableIncome = Math.max(annualIncome - threshold, 0);
+
+  const lowerBand = Math.max(UPPER_TAX_BRACKET_START - threshold, 0);
 
   const incomeTaxAt25Percent =
-    Math.min(taxableIncome, UPPER_TAX_BRACKET_START) * STANDARD_INCOME_TAX_RATE;
+    Math.min(taxableIncome, lowerBand) * STANDARD_INCOME_TAX_RATE;
 
   const incomeTaxAt30Percent =
-    Math.max(taxableIncome - UPPER_TAX_BRACKET_START, 0) *
+    Math.max(taxableIncome - lowerBand, 0) *
     UPPER_INCOME_TAX_RATE;
 
   const totalIncomeTax = incomeTaxAt25Percent + incomeTaxAt30Percent;
@@ -31,12 +35,14 @@ export function calculateIncomeTax(annualIncome) {
   const marginalTaxRate =
     taxableIncome <= 0
       ? 0
-      : taxableIncome <= UPPER_TAX_BRACKET_START
+      : taxableIncome <= lowerBand
         ? STANDARD_INCOME_TAX_RATE * 100
         : UPPER_INCOME_TAX_RATE * 100;
 
   return {
     annualIncome,
+    year,
+    threshold,
     taxableIncome,
     incomeTaxAt25Percent,
     incomeTaxAt30Percent,
@@ -116,7 +122,7 @@ export function calculateEducationTax(annualIncome, annualNisContribution) {
   };
 }
 
-export function calculatePayroll(annualIncome) {
+export function calculatePayroll(annualIncome, year = 2026) {
   const nisResult = calculateNIS(annualIncome);
   const nhtResult = calculateNHT(annualIncome);
 
@@ -125,7 +131,7 @@ export function calculatePayroll(annualIncome) {
     nisResult.personalContribution,
   );
 
-  const incomeTaxResult = calculateIncomeTax(annualIncome);
+  const incomeTaxResult = calculateIncomeTax(Math.max(0, annualIncome - nisResult.personalContribution), year);
 
   const totalDeductions =
     nisResult.personalContribution +

@@ -12,7 +12,7 @@ const faqs = [
     category: "General",
     question: "Is JamaicaTools free to use?",
     answer:
-      "Most JamaicaTools features are free to use. Certain AI-powered tools may have temporary usage limits because they rely on paid third-party services.",
+      "All currently listed calculators and file utilities are free to use. Some previous tools are not available in this release.",
     keywords: ["free", "price", "cost", "payment"],
   },
   {
@@ -74,9 +74,9 @@ const faqs = [
   {
     id: "file-uploads",
     category: "Using Tools",
-    question: "Why do some tools require file uploads?",
+    question: "Why do some tools require choosing a file?",
     answer:
-      "Document and image tools need access to the file being processed. Only upload files you are authorized to use, and avoid uploading highly sensitive documents unless the tool clearly explains how they are handled.",
+      "Document and image tools need access to the file being processed. Only select files you are authorized to use. The file utilities handle the files locally on your device.",
     keywords: ["upload", "files", "pdf", "image"],
   },
   {
@@ -148,7 +148,7 @@ const faqs = [
     category: "Privacy & Security",
     question: "How are uploaded files handled?",
     answer:
-      "File handling depends on the tool. Some processing may occur directly in the browser, while advanced features may require server-side or third-party processing. Review the relevant tool instructions and Privacy Policy before uploading sensitive material.",
+      "The currently available PDF and image utilities process files inside your browser. They do not send your source files to our servers. Contact forms and external currency-rate lookups are separate services.",
     keywords: ["files", "storage", "upload", "server"],
   },
   {
@@ -213,9 +213,8 @@ export const faqCategories = [
   "All",
   "General",
   "Using Tools",
-  "AI Tools",
   "Privacy & Security",
   "Support",
 ];
 
-export default faqs;
+export default faqs.filter(item => item.category !== "AI Tools");

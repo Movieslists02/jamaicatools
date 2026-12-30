@@ -8,7 +8,6 @@ const suggestions = [
   "Salary",
   "Tax",
   "Currency",
-  "AI",
 ];
 
 function SearchBar() {
@@ -39,8 +38,7 @@ function SearchBar() {
         </h2>
 
         <p className="mt-3 text-slate-600">
-          Search calculators, PDF utilities, image tools, AI resources and
-          more.
+          Search calculators, PDF utilities, image tools and more.
         </p>
 
         <form
@@ -55,7 +53,7 @@ function SearchBar() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search PDF, image, salary, AI..."
+            placeholder="Search PDF, image, salary, tax..."
             aria-label="Search tools"
             className="min-h-14 w-full px-5 py-4 text-lg outline-none"
           />

@@ -14,39 +14,8 @@ import ToolInformation from "../components/tools/ToolInformation";
 import ToolFAQ from "../components/tools/ToolFAQ";
 import RelatedTools from "../components/tools/RelatedTools";
 
-import BackgroundRemover from "../components/tools/images/BackgroundRemover";
-import ImageCompressor from "../components/tools/images/ImageCompressor";
-import ImageConverter from "../components/tools/images/ImageConverter";
-import ImageResizer from "../components/tools/images/ImageResizer";
-import ImageCropper from "../components/tools/images/ImageCropper";
-import ImageRotator from "../components/tools/images/ImageRotator";
-import ImageWatermarker from "../components/tools/images/ImageWatermarker";
-
-import MergePDF from "../components/tools/pdf/MergePDF";
-import SplitPDF from "../components/tools/pdf/SplitPDF";
-import CompressPDF from "../components/tools/pdf/CompressPDF";
-import PDFToImages from "../components/tools/pdf/PDFToImages";
-import ImagesToPDF from "../components/tools/pdf/ImagesToPDF";
-import PDFToWord from "../components/tools/pdf/PDFToWord";
-import WordToPDF from "../components/tools/pdf/WordToPDF";
-import ProtectPDF from "../components/tools/pdf/ProtectPDF";
-import UnlockPDF from "../components/tools/pdf/UnlockPDF";
-import RotatePDF from "../components/tools/pdf/RotatePDF";
-import OrganizePDF from "../components/tools/pdf/OrganizePDF";
-import ExtractPDFPages from "../components/tools/pdf/ExtractPDFPages";
-import DeletePDFPages from "../components/tools/pdf/DeletePDFPages";
-import OCRPDF from "../components/tools/pdf/OCRPDF";
-import RepairPDF from "../components/tools/pdf/RepairPDF";
-import SignPDF from "../components/tools/pdf/SignPDF";
-import PDFPageNumbers from "../components/tools/pdf/PDFPageNumbers";
-import PDFToExcel from "../components/tools/pdf/PDFToExcel";
-import ExcelToPDF from "../components/tools/pdf/ExcelToPDF";
-import PDFToPowerPoint from "../components/tools/pdf/PDFToPowerPoint";
-import PowerPointToPDF from "../components/tools/pdf/PowerPointToPDF";
-import WatermarkPDF from "../components/tools/pdf/WatermarkPDF";
-import PDFToText from "../components/tools/pdf/PDFToText";
-
-import AIWriter from "../components/tools/ai/AIWriter";
+import FileUtility from "../components/tools/FileUtility";
+import { imageSlugs, pdfSlugs } from "../data/toolAvailability";
 
 import tools from "../data/tools";
 import { getToolContent } from "../data/toolContent";
@@ -59,39 +28,8 @@ const toolComponents = {
   "nis-calculator": NISCalculator,
   "bmi-calculator": BMICalculator,
 
-  "background-remover": BackgroundRemover,
-  "image-compressor": ImageCompressor,
-  "image-converter": ImageConverter,
-  "image-resizer": ImageResizer,
-  "crop-image": ImageCropper,
-  "rotate-flip-image": ImageRotator,
-  "watermark-image": ImageWatermarker,
+  ...Object.fromEntries([...imageSlugs, ...pdfSlugs].map(slug => [slug, FileUtility])),
 
-  "merge-pdf": MergePDF,
-  "split-pdf": SplitPDF,
-  "compress-pdf": CompressPDF,
-  "pdf-to-images": PDFToImages,
-  "images-to-pdf": ImagesToPDF,
-  "pdf-to-word": PDFToWord,
-  "word-to-pdf": WordToPDF,
-  "protect-pdf": ProtectPDF,
-  "unlock-pdf": UnlockPDF,
-  "rotate-pdf": RotatePDF,
-  "organize-pdf": OrganizePDF,
-  "extract-pdf-pages": ExtractPDFPages,
-  "delete-pdf-pages": DeletePDFPages,
-  "ocr-pdf": OCRPDF,
-  "repair-pdf": RepairPDF,
-  "sign-pdf": SignPDF,
-  "pdf-page-numbers": PDFPageNumbers,
-  "pdf-to-excel": PDFToExcel,
-  "excel-to-pdf": ExcelToPDF,
-  "pdf-to-powerpoint": PDFToPowerPoint,
-  "powerpoint-to-pdf": PowerPointToPDF,
-  "watermark-pdf": WatermarkPDF,
-  "pdf-to-text": PDFToText,
-
-  "ai-writer": AIWriter,
 };
 
 function ToolDetails() {
@@ -193,7 +131,7 @@ function ToolDetails() {
           </Link>
 
           <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
-            <main className="min-w-0">
+            <div className="min-w-0">
               <p className="text-sm font-semibold uppercase tracking-wide text-green-700">
                 {tool.category}
               </p>
@@ -208,9 +146,9 @@ function ToolDetails() {
               </p>
 
               <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-                <ToolComponent />
+                <ToolComponent key={tool.slug} slug={tool.slug} />
               </div>
-            </main>
+            </div>
 
             <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-24">
               <h2 className="text-xl font-bold text-slate-900">

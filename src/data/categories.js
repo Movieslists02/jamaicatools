@@ -1,60 +1,7 @@
 const categories = [
-  {
-    id: 1,
-    title: "Calculators",
-    icon: "🧮",
-    description: "Loan, mortgage, salary, BMI and financial calculators.",
-    slug: "calculators",
-  },
-  {
-    id: 2,
-    title: "Finance",
-    icon: "💰",
-    description: "Currency converters and budgeting tools.",
-    slug: "finance",
-  },
-  {
-    id: 3,
-    title: "PDF Tools",
-    icon: "📄",
-    description: "Merge, split and convert PDF files.",
-    slug: "pdf",
-  },
-  {
-    id: 4,
-    title: "Image Tools",
-    icon: "🖼",
-    description: "Compress, resize and optimize images.",
-    slug: "images",
-  },
-  {
-    id: 5,
-    title: "Text Tools",
-    icon: "✍️",
-    description: "Word counters and text formatting tools.",
-    slug: "text",
-  },
-  {
-    id: 6,
-    title: "AI Tools",
-    icon: "🤖",
-    description: "Smart AI writing and productivity tools.",
-    slug: "ai",
-  },
-  {
-    id: 7,
-    title: "Business",
-    icon: "💼",
-    description: "Invoices, receipts and business utilities.",
-    slug: "business",
-  },
-  {
-    id: 8,
-    title: "Developer",
-    icon: "👨‍💻",
-    description: "Code formatting and development helpers.",
-    slug: "developer",
-  },
+  { id:1,title:"Finance",icon:"💰",description:"Salary, PAYE, NIS, loans and currency conversion.",slug:"Finance" },
+  { id:2,title:"PDF Tools",icon:"📄",description:"Combine, split, rotate and convert documents.",slug:"PDF Tools" },
+  { id:3,title:"Image Tools",icon:"🖼",description:"Compress, resize, crop and convert images.",slug:"Image Tools" },
+  { id:4,title:"Health",icon:"❤️",description:"Estimate adult body mass index.",slug:"Health" },
 ];
-
 export default categories;

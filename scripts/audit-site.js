@@ -1,3 +1,4 @@
+import { imageSlugs, pdfSlugs } from "../src/data/toolAvailability.js";
 import { access, readFile } from "node:fs/promises";
 import blogPosts from "../src/data/blogPosts.js";
 import tools from "../src/data/tools.js";
@@ -241,7 +242,7 @@ async function extractToolComponentSlugs() {
 }
 
 async function auditToolComponentMap() {
-  const mappedSlugs = await extractToolComponentSlugs();
+  const mappedSlugs = [...await extractToolComponentSlugs(), ...imageSlugs, ...pdfSlugs];
   const mappedSet = new Set(mappedSlugs);
   const toolSlugs = new Set(tools.map((tool) => tool.slug));
 

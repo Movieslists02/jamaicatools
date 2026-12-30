@@ -73,6 +73,7 @@ function ToolInformation({ content }) {
         </section>
       )}
 
+      {content.sources?.length > 0 && <section className="rounded-3xl border bg-white p-6"><h2 className="text-xl font-bold">References and assumptions</h2><ul className="mt-3 space-y-2">{content.sources.map(source=><li key={source.url}><a className="font-medium text-green-700 underline" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></li>)}</ul></section>}
       <div className="text-sm text-slate-500">
         Last reviewed: {content.reviewedDate}
       </div>

@@ -78,14 +78,13 @@ function Tools() {
     <>
       <SEO
         title="Free Online Tools"
-        description="Search and browse free calculators, image tools, PDF utilities, AI tools and online resources."
+        description="Search and browse free calculators, image tools, PDF utilities and online resources."
         canonical="/tools"
         keywords={[
           "free online tools",
           "Jamaica calculators",
           "PDF tools",
           "image tools",
-          "AI tools",
         ]}
       />
 
@@ -101,7 +100,7 @@ function Tools() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-              Search calculators, PDF utilities, image tools, AI resources and
+              Search calculators, PDF utilities, image tools and
               other helpful online tools.
             </p>
           </div>
@@ -123,7 +122,7 @@ function Tools() {
                 onChange={(event) =>
                   updateSearchParameter("q", event.target.value)
                 }
-                placeholder="Search PDF, salary, image, AI, tax..."
+                placeholder="Search PDF, salary, image, tax..."
                 autoComplete="off"
                 className="h-14 w-full rounded-2xl border border-slate-300 bg-white px-5 text-lg outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-100"
               />

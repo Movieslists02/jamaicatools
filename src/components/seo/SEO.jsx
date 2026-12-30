@@ -87,7 +87,7 @@ function SEO({
         <meta name="keywords" content={keywordContent} />
       )}
 
-      <link rel="canonical" href={canonicalUrl} />
+      {!noIndex && <link rel="canonical" href={canonicalUrl} />}
 
       <meta
         name="robots"
