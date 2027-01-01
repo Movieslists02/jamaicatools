@@ -13,7 +13,7 @@ function Hero() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-          Count words, create QR codes, calculate percentages, work with documents and images, or explore our Jamaican financial calculators.
+          Create invoices, calculate work hours, generate QR codes, work with documents and images, or explore our Jamaican financial calculators.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

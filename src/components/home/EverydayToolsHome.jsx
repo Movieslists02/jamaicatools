@@ -1,16 +1,16 @@
 import { Link } from "react-router-dom";
 import tools from "../../data/tools";
-import { everydaySlugs } from "../../data/toolAvailability";
+import { everydayHomepageSlugs } from "../../data/toolAvailability";
 
 function EverydayToolsHome() {
-  const everyday=everydaySlugs.map(slug=>tools.find(tool=>tool.slug===slug)).filter(Boolean);
+  const everyday=everydayHomepageSlugs.map(slug=>tools.find(tool=>tool.slug===slug)).filter(Boolean);
   return (
     <section className="bg-white py-14">
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">Free everyday tools</h2>
-            <p className="mt-3 max-w-2xl text-slate-600">Useful anywhere in the world, without an account. Processing takes place in your browser.</p>
+            <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">Free business &amp; everyday tools</h2>
+            <p className="mt-3 max-w-2xl text-slate-600">Create invoices, track work hours and handle everyday tasks anywhere in the world. These tools run in your browser without an account.</p>
           </div>
           <Link to="/tools?category=Everyday%20Tools" className="font-semibold text-green-700 hover:text-green-800">Explore everyday tools →</Link>
         </div>

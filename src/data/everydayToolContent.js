@@ -107,4 +107,52 @@ export const everydayToolContent = {
     ],
     sources: [{ name: "DENSO WAVE: QR Code printing margins", url: "https://www.qrcode.com/en/howto/code.html" }],
   },
+  "invoice-generator": {
+    reviewedDate: "January 1, 2027",
+    intro: "Prepare a clear invoice when a client needs to know what was supplied, what it costs, and how much remains payable. This free generator creates a PDF on your device. It supports multiple currencies and up to 30 line items without an account or a recurring fee.",
+    sections: [
+      { heading: "Create an invoice for a real job", paragraphs: ["Give the invoice a unique number from your own records, enter the seller and customer names, and choose the currency agreed with the client. Include contact details, the date issued and an agreed due date. For each service or product, describe the work precisely enough for the customer to match it to the original agreement.", "For hourly work, enter the billable hours as the quantity and the hourly rate as the unit price. Fractional quantities are supported to three decimal places. Enter separate rows for different services, reimbursable expenses or goods so that the customer can verify each amount."] },
+      { heading: "Understand the calculation before sending", paragraphs: ["Each quantity multiplied by its unit price is rounded to the currency's smallest supported unit before the subtotal is calculated. The invoice-wide discount reduces the subtotal first; the tax percentage is then applied to the discounted amount. Finally, the amount already paid is subtracted from the total to calculate the balance due.", "Both discount and tax are optional and are percentages you enter yourself. If different products attract different tax treatment, this single-rate calculation may not be appropriate. Check the requirements where your business operates; the tool does not determine your tax registration status or replace accounting software."] },
+      { heading: "Keep a usable record", paragraphs: ["Download and open the final PDF. Compare the invoice number, currency, description, dates, tax, total and outstanding balance against your agreed price. Retain a copy in your own records and send it through your usual secure communication channel. For larger invoices, the PDF uses multiple pages.", "The form does not store a client list, create payment links, send emails or automatically record payments. Inputs remain in the current page rather than being sent to a JamaicaTools invoice service. Standard PDF-font text is selectable; characters that need other installed browser fonts are rendered as images. Verify those characters in the downloaded PDF."] },
+    ],
+    example: { title: "Invoice a freelance project with a partial payment", paragraphs: ["A freelancer supplies 8.5 hours of design at USD 40 per hour plus one illustration for USD 60. The subtotal is USD 400. A 10% agreed discount reduces it by USD 40, leaving USD 360. If you enter an illustrative 5% tax, tax is USD 18 and the final total is USD 378. If the client has already paid USD 100, the balance due is USD 278. The tax rate here is only a calculation example, not advice about a particular country."] },
+    faqs: [
+      { question: "Can I download an invoice without signing up?", answer: "Yes. Enter the invoice details, calculate the invoice, and download the PDF. There is no account, free trial, or paid export requirement." },
+      { question: "Can I invoice in currencies other than US dollars?", answer: "Yes. Choose from the supported currency codes. Japanese yen uses whole units and the other listed currencies use two decimal places. This does not convert exchange rates." },
+      { question: "Can I record a deposit or partial payment?", answer: "Yes. Enter the amount already paid, and the calculator subtracts it from the invoice total to show the balance due." },
+      { question: "Does this automatically comply with tax invoice laws?", answer: "No. Requirements and tax rates vary by jurisdiction and transaction. Confirm required identification, numbering, tax treatment and fields before relying on the document." },
+    ],
+  },
+  "work-hours-calculator": {
+    reviewedDate: "January 1, 2027",
+    intro: "Calculate the hours actually worked during a week without manually subtracting unpaid breaks or converting minutes into decimal hours. Use the timesheet for personal recordkeeping, preparing hourly client invoices or checking hours against your own shift records.",
+    sections: [
+      { heading: "Enter shifts and breaks", paragraphs: ["Enter the start and end time for each day worked. Leave days off blank. If a shift ends the following calendar day, tick the overnight option for the day it started. The maximum represented shift is 24 hours and each day accepts one shift. Enter unpaid breaks in whole minutes, not in decimal hours.", "For a split shift with a long unpaid gap, the gap may be included as an unpaid break if no other paid work occurs then. Otherwise keep separate records for the individual shifts, since this tool does not manage multiple shift entries per day."] },
+      { heading: "Why decimal hours differ from hours and minutes", paragraphs: ["One hour contains 60 minutes, not 100. Seven hours and 45 minutes is 7.75 decimal hours, not 7.45. The calculator adds the exact net minutes from every shift first, then displays the weekly decimal hours rounded to two places. Daily decimal values in the exported CSV are rounded for display, so their sum can differ slightly from the total derived from exact minutes."] },
+      { heading: "Export a usable timesheet", paragraphs: ["Download the CSV to open it in a spreadsheet and retain the start, end, overnight marker, break minutes, worked minutes and decimal hours for the entered days. Label the saved file with the week dates in your own records. Review hours before billing or submitting to an employer.", "Clock-time calculations cannot account for a change in daylight saving or time zones, and overnight shifts are assigned to their starting day. Pay rates, overtime rules, legally required breaks and payroll rounding are separate considerations."] },
+    ],
+    example: { title: "Calculate a week including an overnight shift", paragraphs: ["Monday 09:00–17:00 with a 30-minute unpaid break is 7 h 30 min. Tuesday 09:00–17:15 with a 45-minute break is also 7 h 30 min. Friday 22:00–06:00 with Overnight selected and a 30-minute break is 7 h 30 min. The resulting total for these three shifts is 22 h 30 min, or 22.50 decimal hours."] },
+    faqs: [
+      { question: "How do I calculate an overnight shift?", answer: "Enter the starting and ending clock time, tick Overnight and add unpaid break minutes. The ending time must be no later than the starting clock time." },
+      { question: "Can I use just one day?", answer: "Yes. Enter one shift and leave the remaining days blank." },
+      { question: "Does the calculator include overtime pay?", answer: "No. It calculates elapsed work minutes after unpaid breaks, not wages or legally defined overtime." },
+      { question: "Can I open the result in a spreadsheet?", answer: "Yes. Download the CSV, which includes the raw minutes and decimal hours as well as the shift times." },
+    ],
+  },
+  "tip-calculator": {
+    reviewedDate: "January 1, 2027",
+    intro: "Work out an optional gratuity and divide a shared bill among diners. The calculator uses the currency's smallest supported unit, so the allocated shares add up to the exact total instead of leaving a rounding difference.",
+    sections: [
+      { heading: "Choose the amount to tip on", paragraphs: ["Enter the amount on the bill before adding a new tip. If you wish to calculate the tip on the pre-tax subtotal, enter it separately as the tip base. The full bill is still used when calculating the final amount payable.", "Choose your own percentage. A service charge or gratuity may already be included on the receipt, and customs vary between countries and establishments. Check the bill rather than treating preset buttons as recommendations."] },
+      { heading: "Split the total without missing a cent", paragraphs: ["The tip equals the selected amount multiplied by the percentage, rounded to the currency's smallest unit. The tip is added to the full bill, then the total is divided by the number of people.", "If the total cannot be divided equally to the smallest unit, some people pay that unit more than the others. The result shows how many people pay each amount; participants decide who covers the rounding difference. The tool calculates equal shares, not individual order balances."] },
+      { heading: "Use a currency that matches the receipt", paragraphs: ["The currency selector displays the selected currency code and uses two decimal places for most supported currencies or whole units for Japanese yen. It does not convert the bill, determine tax or apply any local service-charge convention. If the terminal uses a different rounding convention, compare the final amount against the actual receipt."] },
+    ],
+    example: { title: "Split a USD 100.05 bill between three diners", paragraphs: ["If the chosen tip base is USD 90 and the tip percentage is 15%, the tip is USD 13.50. The full amount due becomes USD 113.55, so each person pays USD 37.85. If the total had instead been USD 113.56, one diner would pay USD 37.86 and two would pay USD 37.85."] },
+    faqs: [
+      { question: "Can I calculate a tip before tax?", answer: "Yes. Enter the full bill and a separate tip base for the amount you want to tip on." },
+      { question: "Can I split a bill without adding a tip?", answer: "Yes. Select the 0% shortcut or enter zero as the tip percentage." },
+      { question: "Why do some people pay slightly more?", answer: "When the total is not evenly divisible into the smallest currency units, the calculator allocates the remainder so all shares add up exactly." },
+      { question: "Does the tool recommend a tip percentage?", answer: "No. Choose the percentage appropriate for your situation and check for any service charge already included." },
+    ],
+  },
 };

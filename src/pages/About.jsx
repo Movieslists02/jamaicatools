@@ -45,7 +45,7 @@ const values = [
 ];
 
 const categories = [
-  { icon: FiTool, title: "Everyday Tools", description: "Count words, create QR codes, convert measurements and calculate dates or percentages.", query: "everyday" },
+  { icon: FiTool, title: "Everyday Tools", description: "Create invoices, track work hours, split bills, generate QR codes and use practical calculators.", query: "everyday" },
   {
     icon: FiTrendingUp,
     title: "Finance Tools",

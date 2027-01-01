@@ -685,6 +685,68 @@ const blogPosts = [
       },
     ],
   },
+  {
+    id: 7,
+    slug: "how-to-invoice-a-client-for-hourly-work",
+    title: "How to Invoice a Client for Hourly Work: From Timesheet to PDF",
+    excerpt: "Turn actual work hours into an accurate, readable client invoice, calculate discounts and deposits, and keep a simple record without buying invoicing software.",
+    category: "Business & Productivity",
+    icon: "🧾",
+    author: "JamaicaTools Team",
+    publishedAt: "2027-01-01",
+    updatedAt: "2027-01-01",
+    readingTime: 5,
+    featured: true,
+    popular: false,
+    keywords: ["invoice hourly work", "freelance invoice", "timesheet to invoice", "work hours calculator", "invoice generator"],
+    relatedTools: ["work-hours-calculator", "invoice-generator", "percentage-calculator", "merge-pdf"],
+    sections: [
+      {
+        heading: "Agree on what can be billed",
+        paragraphs: [
+          "Start with the agreed hourly rate, currency, scope and billing period. If the client ordered a fixed-price deliverable, keep that price separate from hourly work. Confirm whether meetings, revisions, travel and approved expenses are chargeable; time recorded is not automatically time approved for payment.",
+          "For a freelancer working across borders, record the currency explicitly. An amount of 500 without a currency code may be interpreted differently by a customer. Use the currency in your agreement and do not add a conversion or bank fee without checking the agreed payment terms."
+        ],
+      },
+      {
+        heading: "Convert your time record into billable hours",
+        paragraphs: [
+          "Record each shift or work session from the actual starting and ending times. Subtract unpaid breaks and any work outside the agreed scope. If you have multiple sessions or clients in one day, keep their individual records separate; do not invoice the same hour twice.",
+          "Suppose a design contractor works 09:00 to 12:30 on Monday. A 15-minute unpaid break leaves 3 hours 15 minutes, or 3.25 hours. On Tuesday, 13:00 to 16:45 with a 15-minute break leaves 3 hours 30 minutes, or 3.50 hours. Friday's 09:00 to 11:00 session adds 2.00 hours. Total: 8 hours 45 minutes, or 8.75 decimal hours.",
+          "Use the Work Hours & Timesheet Calculator for the daily entries and download the CSV with the exact worked minutes. For a rate that should be applied to exact minutes, retain those minutes and avoid repeatedly rounding each daily decimal value before summing."
+        ],
+      },
+      {
+        heading: "Build an itemized invoice",
+        paragraphs: [
+          "At an agreed USD 40 per hour, 8.75 hours of work cost USD 350. If the same client also agreed to a fixed USD 65 illustration, list it as a second item. The subtotal is USD 415. Give the hourly line a meaningful description such as website design and revision, week ending January 8, so the customer can identify the work.",
+          "Use the Invoice Generator to enter your name or business name, your customer's details, an invoice number and date. Add the two items with quantities 8.75 and 1 and prices 40 and 65 respectively. If a client purchase order or project reference is required, include it in the notes or line descriptions. Use your agreed due date."
+        ],
+      },
+      {
+        heading: "Handle a discount and partial payment clearly",
+        paragraphs: [
+          "In this example, a 10% discount agreed with the customer is USD 41.50, leaving USD 373.50 before any applicable tax. For simplicity assume no tax in this illustrative calculation. If the customer paid a USD 100 deposit against this invoice, the outstanding amount is USD 273.50.",
+          "Enter the discount percentage and the actual paid amount in their corresponding fields. If tax is relevant, verify the applicable rules and determine whether the tax should apply to each item or the discounted subtotal before entering a rate; this generator supports one invoice-wide tax rate. Neither the sample calculation nor the generator determines your legal tax obligations."
+        ],
+        bullets: ["Subtotal: USD 415.00.", "Agreed discount: USD 41.50.", "Invoice total in this example: USD 373.50.", "Payment received: USD 100.00.", "Balance due: USD 273.50."],
+      },
+      {
+        heading: "Send a clean PDF and preserve the original records",
+        paragraphs: [
+          "Calculate the invoice, download the PDF and open it before sending. Confirm the invoice number, customer, currency, items, dates, agreed terms and balance. Check that special characters in names and contact details display correctly; if the transaction requires a specific certified invoice format, use an appropriate compliant system instead.",
+          "Keep the invoice PDF, original timesheet CSV and any approved change requests in a private folder. Use a consistent filename like 2027-001-example-client.pdf. If you need to send approved supporting PDF documents with the invoice, use a separate copy or merge them after checking that page order is correct. Do not include unrelated confidential client information."
+        ],
+      },
+      {
+        heading: "Follow up without rebuilding the invoice",
+        paragraphs: [
+          "Maintain a private record containing the invoice number, issue date, due date, agreed amount, payments received and outstanding balance. When a payment arrives, update your own record and retain the original invoice rather than overwriting the document you already sent. If a correction is necessary, follow the correct accounting and invoicing procedure for your business.",
+          "This small workflow is useful before you need a full accounting system: time record, calculation, PDF, private payment record. The JamaicaTools calculator and generator do not send an invoice, store customer accounts or collect payments; you decide how to manage and share the result."
+        ],
+      },
+    ],
+  },
 ];
 
 export const blogCategories = [

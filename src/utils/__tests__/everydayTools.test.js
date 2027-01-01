@@ -39,9 +39,9 @@ describe("random integers",()=>{
  it("rejects invalid ranges, excess unique counts and fractions",()=>{expect(()=>random(10,1,1,true)).toThrow();expect(()=>random(1,2,3,true)).toThrow();expect(()=>random(1,2,1.5,false)).toThrow();});
 });
 describe("publishing metadata",()=>{
- it("registers seven tools with guides and valid related links",()=>{
-  expect(everydaySlugs).toHaveLength(7);
+ it("registers ten tools with guides and valid related links",()=>{
+  expect(everydaySlugs).toHaveLength(10);
   for(const slug of everydaySlugs){const tool=tools.find(t=>t.slug===slug),content=getToolContent(slug);expect(tool?.category).toBe("Everyday Tools");expect(tool.relatedTools.every(related=>tools.some(t=>t.slug===related))).toBe(true);expect(content.sections.length).toBeGreaterThanOrEqual(3);expect(content.example.paragraphs.length).toBeGreaterThan(0);expect(content.faqs.length).toBeGreaterThanOrEqual(3);}
-  expect(new Set(everydaySlugs.map(slug=>getToolContent(slug).intro)).size).toBe(7);
+  expect(new Set(everydaySlugs.map(slug=>getToolContent(slug).intro)).size).toBe(10);
  });
 });

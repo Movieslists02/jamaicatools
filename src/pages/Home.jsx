@@ -13,13 +13,15 @@ function Home() {
     <>
       <SEO
         title="Free Online Tools for Jamaica and the World"
-        description="Free word counter, QR code generator, date and percentage calculators, PDF and image tools, and Jamaican financial calculators."
+        description="Free invoice generator, timesheet calculator, QR code generator, PDF and image tools, and Jamaican financial calculators."
         canonical="/"
         keywords={[
           "Jamaica online tools",
           "Caribbean calculators",
           "PDF tools",
           "image tools",
+          "invoice generator",
+          "work hours calculator",
           "word counter",
           "QR code generator",
           "free online tools",

@@ -1242,6 +1242,51 @@ seoDescription:
       "word-counter"
     ]
   },
+  {
+    id: 45,
+    slug: "invoice-generator",
+    title: "Invoice Generator",
+    category: "Everyday Tools",
+    description: "Create a professional invoice with quantities, discounts, tax and a PDF download.",
+    icon: "🧾",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: ["invoice generator", "free invoice generator", "invoice maker", "PDF invoice", "freelance invoice"],
+    seoTitle: "Free Invoice Generator – Download PDF",
+    seoDescription: "Create a free invoice in multiple currencies, calculate discounts, taxes and balance due, then download a PDF. No account required.",
+    relatedTools: ["work-hours-calculator", "percentage-calculator", "qr-code-generator"]
+  },
+  {
+    id: 46,
+    slug: "work-hours-calculator",
+    title: "Work Hours & Timesheet Calculator",
+    category: "Everyday Tools",
+    description: "Calculate weekly work hours, unpaid breaks and overnight shifts; download a CSV timesheet.",
+    icon: "⏱️",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: ["hours calculator", "timecard calculator", "timesheet calculator", "work hours calculator", "time duration calculator"],
+    seoTitle: "Free Work Hours Calculator – Weekly Timesheet",
+    seoDescription: "Calculate work hours from start and end times, subtract unpaid breaks, handle overnight shifts and download a weekly CSV timesheet.",
+    relatedTools: ["invoice-generator", "date-calculator", "percentage-calculator"]
+  },
+  {
+    id: 47,
+    slug: "tip-calculator",
+    title: "Tip & Bill Split Calculator",
+    category: "Everyday Tools",
+    description: "Calculate a tip and split a bill evenly, with exact currency rounding.",
+    icon: "🍽️",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: ["tip calculator", "bill split calculator", "restaurant tip calculator", "split bill", "gratuity calculator"],
+    seoTitle: "Free Tip Calculator & Bill Split",
+    seoDescription: "Calculate a tip on a full or pre-tax bill, split the total among friends and distribute rounding differences precisely in multiple currencies.",
+    relatedTools: ["percentage-calculator", "currency-converter", "invoice-generator"]
+  },
 ];
 
 const tools = registeredTools.filter(tool => activeToolSlugs.includes(tool.slug)).map(tool => ({

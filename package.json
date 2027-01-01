@@ -14,7 +14,8 @@
     "audit:adsense": "npm run generate:sitemap && node scripts/audit-adsense-readiness.js",
     "test:browser": "node scripts/test-browser.js",
     "test:analytics:browser": "node scripts/test-analytics-browser.js",
-    "test:everyday:browser": "node scripts/test-everyday-browser.js"
+    "test:everyday:browser": "node scripts/test-everyday-browser.js",
+    "test:business:browser": "node scripts/test-business-browser.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",

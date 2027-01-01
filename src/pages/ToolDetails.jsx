@@ -22,7 +22,12 @@ import { getToolContent } from "../data/toolContent";
 
 import { WordCounter, PercentageCalculator, AgeCalculator, DateCalculator, UnitConverter, RandomNumberGenerator, QRCodeGenerator } from "../components/tools/everyday/EverydayTools";
 
+import { InvoiceGenerator, WorkHoursCalculator, TipCalculator } from "../components/tools/everyday/BusinessTools";
+
 const toolComponents = {
+  "invoice-generator": InvoiceGenerator,
+  "work-hours-calculator": WorkHoursCalculator,
+  "tip-calculator": TipCalculator,
   "word-counter": WordCounter,
   "percentage-calculator": PercentageCalculator,
   "age-calculator": AgeCalculator,
@@ -244,6 +249,13 @@ function ToolDetails() {
             <div className="mx-auto max-w-5xl">
               <ToolInformation content={content} />
 
+              {["invoice-generator", "work-hours-calculator"].includes(tool.slug) && (
+                <aside className="mt-8 rounded-3xl border border-green-200 bg-white p-6">
+                  <h2 className="text-xl font-bold text-slate-900">From work hours to a client invoice</h2>
+                  <p className="mt-2 text-slate-600">Follow a worked example using a timesheet, an hourly rate, a discount and an outstanding balance.</p>
+                  <Link to="/blog/how-to-invoice-a-client-for-hourly-work" className="mt-3 inline-block font-semibold text-green-700 hover:text-green-800">Read the invoicing guide →</Link>
+                </aside>
+              )}
               <ToolFAQ faqs={content.faqs} />
             </div>
           )}

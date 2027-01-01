@@ -4,7 +4,7 @@ import { readFile, stat } from "node:fs/promises";
 import { resolve, extname } from "node:path";
 import assert from "node:assert/strict";
 import jsQR from "jsqr";
-import { everydaySlugs } from "../src/data/toolAvailability.js";
+import { everydaySlugs, everydayHomepageSlugs } from "../src/data/toolAvailability.js";
 const root=resolve("dist"),types={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".svg":"image/svg+xml",".xml":"application/xml",".txt":"text/plain",".png":"image/png"};
 const server=createServer(async(req,res)=>{
  try{
@@ -22,8 +22,8 @@ try{
  const blocked=[];await context.route("**/*",r=>{const url=r.request().url();if(url.startsWith(origin))return r.continue();blocked.push(url);return r.abort();});
  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));page.setDefaultTimeout(12000);
  await page.goto(origin);await page.getByRole("button",{name:"Reject Optional"}).click();
- for(const slug of everydaySlugs)assert.ok(await page.locator(`a[href="/tools/${slug}"]`).count(),slug);
- await page.goto(origin+"/tools?category=Everyday%20Tools");await page.getByText(/7 tools found/i).waitFor();console.log("PASS homepage and category discovery");
+ for(const slug of everydayHomepageSlugs)assert.ok(await page.locator(`a[href="/tools/${slug}"]`).count(),slug);
+ await page.goto(origin+"/tools?category=Everyday%20Tools");await page.getByText(new RegExp(everydaySlugs.length+" tools found","i")).waitFor();for(const slug of everydaySlugs)assert.ok(await page.locator(`a[href="/tools/${slug}"]`).count(),slug);console.log("PASS homepage and category discovery");
  const open=async slug=>{const response=await page.goto(origin+"/tools/"+slug);assert.equal(response.status(),200);await page.getByRole("heading",{level:1}).waitFor();await page.waitForTimeout(400);assert.equal(await page.locator("link[rel=canonical]").count(),1);assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"),"https://jamaicatools.com/tools/"+slug);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),"overflow: "+slug);};
  const fill=async(label,value)=>page.getByLabel(label,{exact:true}).fill(value);
  const click=async(name)=>page.getByRole("button",{name,exact:true}).click();
