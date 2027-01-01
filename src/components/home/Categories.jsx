@@ -13,11 +13,11 @@ function Categories() {
             Tools for everyday work, money, files, and business
           </h2>
           <p className="mt-4 text-slate-600">
-            Choose a category and find free tools built for Jamaica and the Caribbean.
+            Choose a category for everyday tasks worldwide and Jamaican-specific financial calculations.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {categories.map((category) => (
             <Link
               key={category.id}

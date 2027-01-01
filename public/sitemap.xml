@@ -186,6 +186,41 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://jamaicatools.com/tools/word-counter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jamaicatools.com/tools/percentage-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jamaicatools.com/tools/age-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jamaicatools.com/tools/date-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jamaicatools.com/tools/unit-converter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jamaicatools.com/tools/random-number-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jamaicatools.com/tools/qr-code-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://jamaicatools.com/blog/how-to-calculate-take-home-pay-jamaica</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

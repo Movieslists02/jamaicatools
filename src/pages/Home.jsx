@@ -5,21 +5,23 @@ import SearchBar from "../components/home/SearchBar";
 import Categories from "../components/home/Categories";
 import FeaturedTools from "../components/home/FeaturedTools";
 import LatestArticles from "../components/home/LatestArticles";
+import EverydayToolsHome from "../components/home/EverydayToolsHome";
 import CTA from "../components/home/CTA";
 
 function Home() {
   return (
     <>
       <SEO
-        title="Free Online Tools for Jamaica and the Caribbean"
-        description="Use free calculators, PDF tools, image utilities, AI resources and practical guides created for Jamaica and the Caribbean."
+        title="Free Online Tools for Jamaica and the World"
+        description="Free word counter, QR code generator, date and percentage calculators, PDF and image tools, and Jamaican financial calculators."
         canonical="/"
         keywords={[
           "Jamaica online tools",
           "Caribbean calculators",
           "PDF tools",
           "image tools",
-          "AI tools",
+          "word counter",
+          "QR code generator",
           "free online tools",
         ]}
       />
@@ -32,7 +34,7 @@ function Home() {
             url: "https://jamaicatools.com/",
             logo: "https://jamaicatools.com/jamaicatools-palm-logo.svg",
             description:
-              "Free online calculators, PDF tools, image utilities, AI resources and practical guides for Jamaica and the Caribbean.",
+              "Free everyday calculators, PDF and image utilities worldwide, plus Jamaican financial tools.",
             founder: {
               "@type": "Organization",
               name: "Betterworks Communication",
@@ -46,7 +48,7 @@ function Home() {
             alternateName: "Jamaica Tools",
             url: "https://jamaicatools.com/",
             description:
-              "Free online calculators, PDF tools, image utilities, AI resources and practical guides for Jamaica and the Caribbean.",
+              "Free everyday calculators, PDF and image utilities worldwide, plus Jamaican financial tools.",
             publisher: {
               "@type": "Organization",
               name: "JamaicaTools",
@@ -57,6 +59,7 @@ function Home() {
       <Hero />
       <SearchBar />
       <Categories />
+      <EverydayToolsHome />
       <FeaturedTools />
       <LatestArticles />
       <CTA />

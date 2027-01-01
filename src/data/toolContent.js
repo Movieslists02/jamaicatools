@@ -1,6 +1,8 @@
 import { getFileGuide } from "./fileToolGuides.js";
 import { payrollSources } from "./payrollSources.js";
+import { everydayToolContent } from "./everydayToolContent.js";
 const toolContent = {
+  ...everydayToolContent,
   "salary-calculator": {
     reviewedDate: "August 27, 2026",
     intro:

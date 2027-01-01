@@ -4,7 +4,7 @@ const faqs = [
     category: "General",
     question: "What is JamaicaTools?",
     answer:
-      "JamaicaTools is a growing collection of free calculators, PDF utilities, image tools, AI resources and practical guides created for people in Jamaica, the Caribbean and beyond.",
+      "JamaicaTools is a growing collection of free calculators, PDF utilities, image tools, everyday utilities and practical guides created for people in Jamaica, the Caribbean and beyond.",
     keywords: ["about", "website", "platform", "jamaica", "caribbean"],
   },
   {
@@ -12,7 +12,7 @@ const faqs = [
     category: "General",
     question: "Is JamaicaTools free to use?",
     answer:
-      "All currently listed calculators and file utilities are free to use. Some previous tools are not available in this release.",
+      "All currently listed calculators, everyday tools and file utilities are free to use. Some previous tools are not available in this release.",
     keywords: ["free", "price", "cost", "payment"],
   },
   {
@@ -88,52 +88,18 @@ const faqs = [
     keywords: ["browser", "chrome", "edge", "firefox", "safari"],
   },
   {
-    id: "ai-studio-purpose",
-    category: "AI Tools",
-    question: "What can the AI Studio do?",
-    answer:
-      "AI Studio can help write, rewrite and summarize content, create emails, advertisements, product descriptions, social media captions, scripts, SEO metadata, resumes, cover letters and conversational responses.",
-    keywords: ["ai", "writer", "summarizer", "chat"],
+    id: "everyday-processing",
+    category: "Using Tools",
+    question: "Do the everyday tools upload my inputs or results?",
+    answer: "The word counter, percentage calculator, age and date calculators, unit converter, random number generator and static QR code generator process inputs in the browser. Optional site analytics are separate from this processing and do not include the tool inputs or results.",
+    keywords: ["word counter", "privacy", "qr code", "browser", "upload"],
   },
   {
-    id: "ai-model",
-    category: "AI Tools",
-    question: "What powers the AI Studio?",
-    answer:
-      "The AI Studio uses a third-party artificial intelligence service through a secure server-side integration. The specific model may change as the service is improved or operating costs change.",
-    keywords: ["model", "openai", "artificial intelligence"],
-  },
-  {
-    id: "ai-errors",
-    category: "AI Tools",
-    question: "Why did the AI Studio return an error?",
-    answer:
-      "AI requests can fail because of temporary service interruptions, usage limits, network problems, invalid input or unavailable API capacity. Wait briefly, review your instructions and try again.",
-    keywords: ["error", "failed", "rate limit", "ai"],
-  },
-  {
-    id: "ai-accuracy",
-    category: "AI Tools",
-    question: "Are AI-generated results always accurate?",
-    answer:
-      "No. AI can produce incorrect, incomplete or outdated information. Review names, dates, calculations, qualifications, quotations and factual claims before using or publishing the result.",
-    keywords: ["accuracy", "mistakes", "hallucination", "review"],
-  },
-  {
-    id: "ai-content-storage",
-    category: "AI Tools",
-    question: "Is the content I enter into AI Studio stored?",
-    answer:
-      "JamaicaTools sends the information required to complete your request to its AI service provider. Do not enter passwords, financial account information, private identification numbers or highly confidential material.",
-    keywords: ["stored", "privacy", "prompt", "content"],
-  },
-  {
-    id: "ai-usage-limits",
-    category: "AI Tools",
-    question: "Are there limits on AI usage?",
-    answer:
-      "Usage limits may be applied to manage operating costs, prevent abuse and keep the service available. Limits may change as JamaicaTools develops.",
-    keywords: ["limit", "quota", "credits", "usage"],
+    id: "ai-studio-availability",
+    category: "General",
+    question: "Is AI Studio available?",
+    answer: "AI Studio is not included in the current public tool directory. Only the currently listed tools are available. We prioritize functional tools that do not require paid AI services.",
+    keywords: ["ai", "writer", "summarizer", "availability"],
   },
   {
     id: "data-selling",

@@ -17,12 +17,11 @@ function FeaturedTools() {
             </p>
 
             <h2 className="mt-2 text-3xl font-bold text-slate-900 md:text-4xl">
-              Popular tools people use every day
+              Featured tools for everyday tasks
             </h2>
 
             <p className="mt-4 max-w-2xl text-slate-600">
-              Start with these high-value tools for finance, health, documents,
-              images, AI, and everyday decisions.
+              Explore useful calculators, document and image utilities.
             </p>
           </div>
 

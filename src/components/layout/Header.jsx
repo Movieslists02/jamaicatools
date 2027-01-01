@@ -50,7 +50,7 @@ function Header() {
               </p>
 
               <p className="text-xs font-medium text-slate-500">
-                Free tools for the Caribbean
+                Free tools for everyone
               </p>
             </div>
           </Link>

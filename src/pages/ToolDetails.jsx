@@ -20,7 +20,16 @@ import { imageSlugs, pdfSlugs } from "../data/toolAvailability";
 import tools from "../data/tools";
 import { getToolContent } from "../data/toolContent";
 
+import { WordCounter, PercentageCalculator, AgeCalculator, DateCalculator, UnitConverter, RandomNumberGenerator, QRCodeGenerator } from "../components/tools/everyday/EverydayTools";
+
 const toolComponents = {
+  "word-counter": WordCounter,
+  "percentage-calculator": PercentageCalculator,
+  "age-calculator": AgeCalculator,
+  "date-calculator": DateCalculator,
+  "unit-converter": UnitConverter,
+  "random-number-generator": RandomNumberGenerator,
+  "qr-code-generator": QRCodeGenerator,
   "loan-calculator": LoanCalculator,
   "salary-calculator": SalaryCalculator,
   "income-tax-calculator": IncomeTaxCalculator,

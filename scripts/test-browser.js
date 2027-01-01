@@ -79,6 +79,6 @@ try {
   await page.goto(origin+"/tools?category=PDF%20Tools");await page.getByText(/13 tools found/i).waitFor();console.log("PASS category filtering");
   const missing=await page.goto(origin+"/tools/background-remover");assert.equal(missing.status(),404);
   const sitemap=await readFile("dist/sitemap.xml","utf8");for(const [,url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)){const response=await fetch(origin+new URL(url).pathname);assert.equal(response.status,200);const html=await response.text();assert.match(html,/<h1[\s>]/);}
-  assert.deepEqual(errors,[]);console.log("PASS HTTP status, all 43 HTML pages and no uncaught page errors.");
+  assert.deepEqual(errors,[]);console.log(`PASS HTTP status, all ${[...sitemap.matchAll(/<loc>/g)].length} HTML pages and no uncaught page errors.`);
   }
 } catch(error) {console.error("Browser test failure:",error.message);throw error;} finally {await browser.close().catch(()=>{});server.close();}

@@ -12,7 +12,7 @@ const exists = (relativePath) =>
   fs.existsSync(path.join(root, relativePath));
 
 const toolsSource = read("src/data/tools.js");
-const toolContentSource = read("src/data/toolContent.js");
+const toolContentSource = read("src/data/toolContent.js") + "\n" + read("src/data/everydayToolContent.js");
 const blogSource = read("src/data/blogPosts.js");
 const routesSource = read("src/routes/AppRoutes.jsx");
 const indexSource = read("index.html");

@@ -4,7 +4,7 @@ const SITE_NAME = "JamaicaTools";
 const SITE_URL = "https://jamaicatools.com";
 
 const DEFAULT_DESCRIPTION =
-  "Free online calculators, PDF tools, image utilities, AI resources and practical guides for Jamaica and the Caribbean.";
+  "Free everyday calculators, PDF tools, image utilities and Jamaican financial calculators for users worldwide.";
 
 function normalizePath(path) {
   if (!path || path === "/") {
@@ -39,7 +39,7 @@ function createImageUrl(image) {
 
 function createFullTitle(title) {
   if (!title) {
-    return `${SITE_NAME} | Free Online Tools for the Caribbean`;
+    return `${SITE_NAME} | Free Online Tools for Jamaica and the World`;
   }
 
   const normalizedTitle = title.trim();

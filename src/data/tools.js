@@ -1061,6 +1061,187 @@ seoDescription:
       "Write, rewrite, summarize, generate marketing content and chat with the JamaicaTools AI Studio.",
     relatedTools: [],
   },
+  {
+    id: 38,
+    slug: "word-counter",
+    title: "Word Counter",
+    category: "Everyday Tools",
+    description: "Count words, characters, sentences and paragraphs, with estimated reading and speaking time.",
+    icon: "📝",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: [
+      "word counter",
+      "character counter",
+      "word count",
+      "letter count",
+      "reading time",
+      "sentence counter"
+    ],
+    seoTitle: "Free Word and Character Counter",
+    seoDescription: "Count words, Unicode characters, sentences and paragraphs and estimate reading and speaking time in your browser.",
+    relatedTools: [
+      "pdf-to-text",
+      "qr-code-generator",
+      "percentage-calculator"
+    ]
+  },
+  {
+    id: 39,
+    slug: "percentage-calculator",
+    title: "Percentage Calculator",
+    category: "Everyday Tools",
+    description: "Find percentages, percentage change, increases and decreases.",
+    icon: "%",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: [
+      "percentage calculator",
+      "percent calculator",
+      "percentage increase",
+      "percentage decrease",
+      "percent of number",
+      "percentage change"
+    ],
+    seoTitle: "Free Percentage Calculator",
+    seoDescription: "Calculate a percentage of a number, percent share, percentage change, increases and decreases without signing up.",
+    relatedTools: [
+      "unit-converter",
+      "loan-calculator",
+      "random-number-generator"
+    ]
+  },
+  {
+    id: 40,
+    slug: "age-calculator",
+    title: "Age Calculator",
+    category: "Everyday Tools",
+    description: "Calculate calendar age in years, months and days on any chosen date.",
+    icon: "🎂",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: [
+      "age calculator",
+      "calculate age",
+      "birthday calculator",
+      "date of birth calculator",
+      "age in days"
+    ],
+    seoTitle: "Free Age Calculator by Date of Birth",
+    seoDescription: "Find calendar age on a selected date, including years, months, days and total elapsed days.",
+    relatedTools: [
+      "date-calculator",
+      "unit-converter",
+      "percentage-calculator"
+    ]
+  },
+  {
+    id: 41,
+    slug: "date-calculator",
+    title: "Date Calculator",
+    category: "Everyday Tools",
+    description: "Count days between two dates, or add and subtract days, weeks, months and years.",
+    icon: "📅",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: [
+      "date calculator",
+      "days between dates",
+      "date difference",
+      "add days to date",
+      "days from today",
+      "date duration"
+    ],
+    seoTitle: "Date Calculator – Days Between Dates",
+    seoDescription: "Calculate the number of days between dates, including both endpoints if needed, or add and subtract calendar time.",
+    relatedTools: [
+      "age-calculator",
+      "unit-converter",
+      "random-number-generator"
+    ]
+  },
+  {
+    id: 42,
+    slug: "unit-converter",
+    title: "Unit Converter",
+    category: "Everyday Tools",
+    description: "Convert length, mass, volume, area, speed, temperature and digital storage.",
+    icon: "📏",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: [
+      "unit converter",
+      "metric converter",
+      "cm to inches",
+      "kg to pounds",
+      "celsius to fahrenheit",
+      "miles to km",
+      "litres to gallons"
+    ],
+    seoTitle: "Free Unit Converter – Metric and Imperial",
+    seoDescription: "Convert common metric, US and imperial units, temperatures and digital storage sizes directly in your browser.",
+    relatedTools: [
+      "percentage-calculator",
+      "date-calculator",
+      "image-resizer"
+    ]
+  },
+  {
+    id: 43,
+    slug: "random-number-generator",
+    title: "Random Number Generator",
+    category: "Everyday Tools",
+    description: "Generate random integers within a range, with optional unique results.",
+    icon: "🎲",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: [
+      "random number generator",
+      "random integer",
+      "random number picker",
+      "random numbers",
+      "random integer generator"
+    ],
+    seoTitle: "Free Random Number Generator",
+    seoDescription: "Generate up to 1,000 random integers from a chosen inclusive range, optionally without duplicates, using browser randomness.",
+    relatedTools: [
+      "percentage-calculator",
+      "date-calculator",
+      "unit-converter"
+    ]
+  },
+  {
+    id: 44,
+    slug: "qr-code-generator",
+    title: "QR Code Generator",
+    category: "Everyday Tools",
+    description: "Create a static QR code from a link or text and download it as a PNG image.",
+    icon: "▦",
+    featured: false,
+    popular: false,
+    new: true,
+    keywords: [
+      "qr code generator",
+      "free qr code",
+      "static qr code",
+      "url to qr code",
+      "qr code png",
+      "text qr code"
+    ],
+    seoTitle: "Free Static QR Code Generator",
+    seoDescription: "Generate a static QR code for a link or text in your browser and download a PNG without an account or scan tracking.",
+    relatedTools: [
+      "image-resizer",
+      "image-converter",
+      "word-counter"
+    ]
+  },
 ];
 
 const tools = registeredTools.filter(tool => activeToolSlugs.includes(tool.slug)).map(tool => ({

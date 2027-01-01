@@ -20,6 +20,7 @@ const popularTools = [
 ];
 
 const toolCategories = [
+  { name: "Everyday Tools", path: "/tools?category=Everyday%20Tools" },
   {
     name: "Finance Tools",
     path: "/tools?category=Finance",
@@ -132,13 +133,13 @@ function Footer() {
                 </p>
 
                 <p className="mt-1 text-xs font-medium text-slate-500">
-                  Free tools for the Caribbean
+                  Free tools for everyone
                 </p>
               </div>
             </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-600">
-              Free online calculators, PDF tools, image utilities and practical guides for Jamaica and the Caribbean.
+              Free calculators, document and image utilities, and everyday tools from Jamaica for people everywhere.
             </p>
 
             <Link

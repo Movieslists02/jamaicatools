@@ -12,4 +12,5 @@ export const pdfSlugs = [
   "rotate-pdf", "organize-pdf", "extract-pdf-pages", "delete-pdf-pages",
   "sign-pdf", "pdf-page-numbers", "watermark-pdf", "pdf-to-text",
 ];
-export const activeToolSlugs = [...calculatorSlugs, ...imageSlugs, ...pdfSlugs];
+export const everydaySlugs = ["word-counter", "percentage-calculator", "age-calculator", "date-calculator", "unit-converter", "random-number-generator", "qr-code-generator"];
+export const activeToolSlugs = [...calculatorSlugs, ...imageSlugs, ...pdfSlugs, ...everydaySlugs];

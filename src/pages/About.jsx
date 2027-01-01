@@ -26,9 +26,9 @@ const values = [
   },
   {
     icon: FiGlobe,
-    title: "Focused on Jamaica and the Caribbean",
+    title: "Jamaican roots, global usefulness",
     description:
-      "Many global platforms overlook Caribbean needs. We are building tools and resources that are useful, relevant and easy to understand in our region.",
+      "We preserve Jamaican-specific financial resources while making everyday calculators and file tools useful internationally.",
   },
   {
     icon: FiZap,
@@ -45,6 +45,7 @@ const values = [
 ];
 
 const categories = [
+  { icon: FiTool, title: "Everyday Tools", description: "Count words, create QR codes, convert measurements and calculate dates or percentages.", query: "everyday" },
   {
     icon: FiTrendingUp,
     title: "Finance Tools",
@@ -111,8 +112,8 @@ function About() {
   return (
     <>
       <SEO
-        title="About JamaicaTools | Free Tools for the Caribbean"
-        description="Learn why JamaicaTools was created and how we are building useful calculators, PDF tools, image utilities and AI resources for Jamaica and the Caribbean."
+        title="About JamaicaTools | Free Tools for Everyone"
+        description="Learn how JamaicaTools builds free calculators, PDF and image tools and everyday utilities for Jamaica and the world."
         canonical="/about"
         keywords={[
           "about JamaicaTools",
@@ -130,12 +131,12 @@ function About() {
               </p>
 
               <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                Practical online tools built for Jamaica and the Caribbean
+                Practical online tools built in Jamaica for the world
               </h1>
 
               <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
                 JamaicaTools is a growing platform of free calculators,
-                document utilities, image tools, AI resources and practical
+                document utilities, image tools, everyday utilities and practical
                 guides created to help people complete everyday tasks more
                 easily.
               </p>

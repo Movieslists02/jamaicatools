@@ -9,7 +9,7 @@ const privacySections = [
   {
     title: "About this Privacy Policy",
     paragraphs: [
-      "This Privacy Policy explains how JamaicaTools handles information. The currently listed PDF and image tools process your selected files locally in your browser. AI Studio is not currently available in the public tool directory; the AI-specific information below describes the previous service and will apply if it returns.",
+      "This Privacy Policy explains how JamaicaTools handles information. The currently listed PDF, image and everyday tools process selected files and tool inputs locally in your browser. Optional analytics and advertising are separate from this processing. AI Studio is not currently available in the public tool directory; the AI-specific information below describes the previous service and will apply if it returns.",
       "JamaicaTools is operated by Betterworks Communication. In this policy, “JamaicaTools,” “we,” “our” and “us” refer to the JamaicaTools platform and its operator.",
       "By using JamaicaTools, you acknowledge the practices described in this policy. Where consent is legally required, we will request it before carrying out the relevant processing.",
     ],

@@ -78,7 +78,7 @@ function Tools() {
     <>
       <SEO
         title="Free Online Tools"
-        description="Search and browse free calculators, image tools, PDF utilities and online resources."
+        description="Browse free calculators, word counters, QR codes, unit converters, image tools and PDF utilities."
         canonical="/tools"
         keywords={[
           "free online tools",
@@ -122,7 +122,7 @@ function Tools() {
                 onChange={(event) =>
                   updateSearchParameter("q", event.target.value)
                 }
-                placeholder="Search PDF, salary, image, tax..."
+                placeholder="Search QR code, word counter, PDF, salary..."
                 autoComplete="off"
                 className="h-14 w-full rounded-2xl border border-slate-300 bg-white px-5 text-lg outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-100"
               />

@@ -5,17 +5,15 @@ function Hero() {
     <section className="bg-gradient-to-b from-white to-slate-50">
       <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-14 py-16 md:py-20 text-center">
         <p className="mb-4 inline-flex rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
-          Built for Jamaica & the Caribbean
+          Built in Jamaica • Useful worldwide
         </p>
 
         <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-slate-900 md:text-6xl">
-          Free Online Tools for Jamaica &amp; the Caribbean
+          Free Online Tools for Jamaica &amp; the World
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-          Calculate, convert, compress, and learn with free online
-          tools built for everyday people, students, workers, creators, and
-          businesses.
+          Count words, create QR codes, calculate percentages, work with documents and images, or explore our Jamaican financial calculators.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

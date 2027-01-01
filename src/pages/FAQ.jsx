@@ -81,12 +81,12 @@ function FAQ() {
     <>
       <SEO
         title="Frequently Asked Questions"
-        description="Find answers about JamaicaTools calculators, PDF tools, image utilities, AI Studio, privacy, security and support."
+        description="Find answers about JamaicaTools calculators, PDF tools, image utilities, everyday tools, privacy, security and support."
         canonical="/faq"
         keywords={[
           "JamaicaTools FAQ",
           "online tools help",
-          "AI Studio help",
+          "everyday tools help",
           "PDF tools support",
         ]}
       />
