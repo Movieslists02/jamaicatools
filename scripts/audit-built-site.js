@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 const origin="https://jamaicatools.com";
 const paths=[...(await readFile("dist/sitemap.xml","utf8")).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
-const unique=new Set(), valid=new Set(paths);
+const unique=new Set(), valid=new Set([...paths,"/business/workspace.html"]);
 for(const route of paths){
   const html=await readFile(route==="/"?"dist/index.html":`dist${route}.html`,"utf8"),head=html.split("</head>")[0];
   const canon=[...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
@@ -17,3 +17,9 @@ for(const route of paths){
 }
 const notFound=await readFile("dist/404.html","utf8");assert.match(notFound,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(notFound,/rel="canonical"|pagead2\.googlesyndication\.com/);
 console.log(`PASS: ${paths.length} distinct crawlable pages, internal links, canonical metadata and 404.`);
+
+const workspace=await readFile("dist/business/workspace.html","utf8");
+assert.match(workspace,/name="robots" content="noindex, nofollow"/);
+assert.doesNotMatch(workspace,/googletagmanager|googlesyndication|google-analytics|data-netlify|rel="canonical"/);
+assert.ok(!paths.includes("/business/workspace")&&!paths.includes("/business/workspace.html"));
+console.log("PASS: private workspace is separately built, noindex, excluded from sitemap and no ad/analytics tag.");

@@ -10,7 +10,7 @@ const workflows = [
 ];
 
 const plannedFeatures = [
-  { icon: FiUsers, title: "Customer and payment records", text: "Keep track of customers, issued documents, amounts received and outstanding balances." },
+  { icon: FiUsers, title: "Customer and payment records", text: "Sync customer records, issued documents, receipts and balances securely across devices." },
   { icon: FiRepeat, title: "Recurring invoices", text: "Prepare repeat invoices for regular clients without re-entering the same details." },
   { icon: FiClock, title: "Projects and employee timesheets", text: "Organize work and hours across projects, clients and team members." },
   { icon: FiLayers, title: "Branded document templates", text: "Use reusable business details, document designs and your own company branding." },
@@ -38,6 +38,14 @@ export default function Business() {
                 <li key={title} className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-green-100 text-sm font-bold text-green-800">{i+1}</span><div><h3 className="font-semibold text-slate-900">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{text}</p></div></li>
               ))}
             </ol>
+          </div>
+        </div>
+      </section>
+      <section className="bg-white py-10">
+        <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-14">
+          <div className="flex flex-wrap items-center justify-between gap-5 rounded-3xl border border-green-200 bg-green-50 p-6 sm:p-8">
+            <div className="max-w-3xl"><h2 className="text-2xl font-bold text-slate-900">Your private business workspace</h2><p className="mt-3 leading-7 text-slate-700">Save customer details, quotations, invoices and payment records in an encrypted vault on this device. No account or subscription is required for this local edition. Keep encrypted backups; records are not synced to the cloud.</p></div>
+            <a href="/business/workspace.html" className="inline-flex items-center gap-2 rounded-xl bg-green-700 px-6 py-3 font-semibold text-white hover:bg-green-800">Open business workspace <FiArrowRight aria-hidden="true"/></a>
           </div>
         </div>
       </section>
@@ -70,7 +78,7 @@ export default function Business() {
         <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-14">
           <div className="rounded-3xl border border-slate-200 bg-slate-900 p-6 text-white sm:p-10">
             <h2 className="text-3xl font-bold">Help shape JamaicaTools Premium</h2>
-            <p className="mt-4 max-w-3xl leading-7 text-slate-200">We are exploring optional subscription features for businesses that need ongoing records and more advanced workflows. These features are proposals, not available subscriptions. You can continue using the free tools.</p>
+            <p className="mt-4 max-w-3xl leading-7 text-slate-200">Our local business workspace is available now. We are exploring optional subscription features for businesses that need secure multi-device access and more advanced workflows. These subscription features are proposals, not available subscriptions.</p>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {plannedFeatures.map(({icon:Icon,title,text})=><div key={title} className="flex gap-4"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-green-100 text-lg text-green-900"><Icon aria-hidden="true"/></span><div><h3 className="font-bold">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{text}</p></div></div>)}
             </div>
