@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import AppRoutes from "./routes/AppRoutes";
+import Business from "./pages/Business.jsx";
 import Home from "./pages/Home.jsx";
 import Tools from "./pages/Tools.jsx";
 import ToolDetails from "./pages/ToolDetails.jsx";
@@ -18,7 +19,7 @@ import Accessibility from "./pages/Accessibility.jsx";
 import AIUsagePolicy from "./pages/AIUsagePolicy.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
-const pages = { Home, Tools, ToolDetails, Blog, BlogPost, About, Contact, FAQ, Privacy, Terms, CookiePolicy, Disclaimer, Accessibility, AIUsagePolicy, NotFound };
+const pages = { Home, Tools, Business, ToolDetails, Blog, BlogPost, About, Contact, FAQ, Privacy, Terms, CookiePolicy, Disclaimer, Accessibility, AIUsagePolicy, NotFound };
 export function render(pathname) {
   return renderToString(<html lang="en"><head></head><body><HelmetProvider><StaticRouter location={pathname}><AppRoutes pages={pages} /></StaticRouter></HelmetProvider></body></html>);
 }

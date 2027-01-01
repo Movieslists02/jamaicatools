@@ -256,6 +256,9 @@ function ToolDetails() {
                   <Link to="/blog/how-to-invoice-a-client-for-hourly-work" className="mt-3 inline-block font-semibold text-green-700 hover:text-green-800">Read the invoicing guide →</Link>
                 </aside>
               )}
+              {["invoice-generator","work-hours-calculator","qr-code-generator"].includes(tool.slug) && (
+                <div className="mt-6"><Link to="/business" className="font-semibold text-green-700 hover:text-green-800">Explore more business tools →</Link></div>
+              )}
               <ToolFAQ faqs={content.faqs} />
             </div>
           )}

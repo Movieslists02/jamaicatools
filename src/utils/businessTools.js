@@ -41,13 +41,17 @@ function dateValue(value, label, optional=false) {
 }
 export function calculateInvoice(input) {
   const { currency } = input, digits = moneyDigits(currency);
+  const documentType = input.documentType ?? "invoice";
+  if (!["invoice", "quote"].includes(documentType)) throw new Error("Choose invoice or quotation.");
+  const isQuote = documentType === "quote";
+  const documentLabel = isQuote ? "quotation" : "invoice";
   const seller = boundedText(input.seller, "seller name", 100, true);
   const customer = boundedText(input.customer, "customer name", 100, true);
-  const number = boundedText(input.number, "invoice number", 40, true);
-  const date = dateValue(input.date, "invoice date");
-  const due = dateValue(input.due, "due date", true);
-  if (due && due < date) throw new Error("Due date cannot be before the invoice date.");
-  if (!Array.isArray(input.items) || input.items.length < 1 || input.items.length > 30) throw new Error("Enter between 1 and 30 invoice items.");
+  const number = boundedText(input.number, documentLabel + " number", 40, true);
+  const date = dateValue(input.date, documentLabel + " date");
+  const due = dateValue(input.due, isQuote ? "valid-until date" : "due date", true);
+  if (due && due < date) throw new Error(isQuote ? "Valid-until date cannot be before the quotation date." : "Due date cannot be before the invoice date.");
+  if (!Array.isArray(input.items) || input.items.length < 1 || input.items.length > 30) throw new Error("Enter between 1 and 30 document items.");
   const items = input.items.map((item, i) => {
     const label = "Item " + (i + 1);
     const description = boundedText(item.description, label + " description", 240, true);
@@ -63,12 +67,24 @@ export function calculateInvoice(input) {
   const tax = rounded((subtotal - discount) * taxRate,10000n);
   const total = subtotal - discount + tax;
   const paid = fixed(input.paid, digits,"Amount already paid",14,true);
+  if (isQuote && paid !== 0n) throw new Error("A quotation cannot record payments.");
   if (paid > total) throw new Error("Amount already paid cannot exceed the invoice total.");
-  return { seller, customer, number, date, due, currency, items, subtotal, discount, tax, total, paid, balance: total-paid,
+  return { documentType, seller, customer, number, date, due, currency, items, subtotal, discount, tax, total, paid, balance: total-paid,
     discountRate: Number(discountRate)/100, taxRate: Number(taxRate)/100,
     sellerDetails: boundedText(input.sellerDetails,"seller contact details",300),
     customerDetails: boundedText(input.customerDetails,"customer contact details",300),
-    notes: boundedText(input.notes,"payment notes",650) };
+    notes: boundedText(input.notes,isQuote?"quotation terms":"payment notes",650) };
+}
+// Draft transfer is explicit and stays in the browser. Never carry quote dates,
+ // numbers, terms or payments forward as if they were an issued invoice.
+export function convertQuotationDraft(input) {
+  if (input.documentType !== "quote") throw new Error("Start with a quotation.");
+  calculateInvoice(input);
+  return { ...input, documentType: "invoice", number: "", date: "", due: "", notes: "", paid: "", items: input.items.map(item=>({...item})) };
+}
+export function billableHoursQuantity(minutes) {
+  if (!Number.isInteger(minutes) || minutes <= 0 || minutes > 7*1440) throw new Error("Enter a positive, valid weekly time total.");
+  return (minutes/60).toFixed(3);
 }
 export function calculateTip(input) {
   const digits = moneyDigits(input.currency);

@@ -36,6 +36,14 @@ try {
  await fill("Item 1 unit price","0.001");await click("Calculate invoice");await page.getByRole("alert").filter({hasText:"decimal places"}).waitFor();assert.equal(await page.getByTestId("invoice-total").count(),0);
  await click("Remove item 2");assert.equal(await page.getByLabel("Item 2 description").count(),0);
  await click("Clear invoice");assert.equal(await page.getByLabel("Invoice number").inputValue(),"");console.log("PASS invoice exact totals, PDF bytes, Unicode rendering path, invalid inputs and reset");
+ await page.getByLabel("Document type",{exact:true}).selectOption("quote");
+ await fill("Quotation number","Q-001");await fill("Quotation date","2027-01-01");await fill("Valid until (optional)","2027-01-15");await fill("Your business / seller name","Sample Studio");await fill("Customer / quote to","Example Client");await fill("Item 1 description","Design");await fill("Item 1 quantity","2.5");await fill("Item 1 unit price","40");await fill("Quotation terms / notes (optional)","Proposed services, subject to acceptance.");
+ assert.equal(await page.getByLabel("Amount already paid (optional)",{exact:true}).count(),0);
+ await click("Calculate quotation");await result("invoice-total","USD 100.00");assert.equal(await page.getByTestId("invoice-balance").count(),0);
+ const quotation=await PDFDocument.load(await download("Download quotation PDF","quotation-Q-001.pdf"));assert.equal(quotation.getTitle(),"Quotation");
+ await click("Use quotation for invoice");assert.equal(await page.getByLabel("Document type",{exact:true}).inputValue(),"invoice");assert.equal(await page.getByLabel("Invoice number",{exact:true}).inputValue(),"");assert.equal(await page.getByLabel("Invoice date",{exact:true}).inputValue(),"");assert.equal(await page.getByLabel("Customer / bill to",{exact:true}).inputValue(),"Example Client");assert.equal(await page.getByLabel("Item 1 quantity",{exact:true}).inputValue(),"2.5");
+ assert.equal(await page.getByLabel("Payment instructions / notes (optional)",{exact:true}).inputValue(),"");
+ await fill("Invoice number","INV-002");await fill("Invoice date","2027-01-02");await click("Calculate invoice");await result("invoice-balance","USD 100.00");console.log("PASS quotation PDF and fresh invoice conversion");
  await open("work-hours-calculator");
  await fill("Monday start","09:00");await fill("Monday end","17:00");await fill("Monday unpaid break (minutes)","30");
  await fill("Tuesday start","09:00");await fill("Tuesday end","17:15");await fill("Tuesday unpaid break (minutes)","45");
@@ -43,10 +51,22 @@ try {
  await click("Calculate work hours");await page.getByRole("alert").filter({hasText:"Overnight"}).waitFor();await page.getByLabel("Friday overnight",{exact:true}).check();
  await click("Calculate work hours");await result("hours-total","22 h 30 min");await result("hours-decimal","22.50");await noOverflow();
  const csv=(await download("Download timesheet CSV","jamaicatools-timesheet.csv")).toString();assert.ok(csv.includes("Friday,22:00,06:00,Yes,30,450,7.50"));assert.ok(csv.includes("Total,,,,,1350,22.50"));
- await click("Clear week");assert.equal(await page.getByTestId("hours-total").count(),0);console.log("PASS timesheet overnight validation, exact hours and CSV export");
+ await click("Create invoice from hours");await page.waitForURL(origin+"/tools/invoice-generator");await page.getByText(/Imported 22 h 30 min/).waitFor();
+ assert.equal(await page.getByLabel("Item 1 quantity",{exact:true}).inputValue(),"22.500");assert.equal(await page.getByLabel("Item 1 unit price",{exact:true}).inputValue(),"");await noOverflow();
+ await open("work-hours-calculator");assert.equal(await page.getByTestId("hours-total").count(),0);console.log("PASS timesheet overnight validation, exact hours, CSV export and invoice transfer");
+
  await open("tip-calculator");await fill("Bill amount","100.06");await fill("Tip base (optional, before tax)","90");await fill("Number of people","3");await click("15%");await click("Calculate tip and split");await result("tip-amount","USD 13.50");await result("tip-total","USD 113.56");await result("tip-split","1 × USD 37.86 + 2 × USD 37.85");await noOverflow();
  await page.getByLabel("Currency",{exact:true}).selectOption("JPY");await fill("Bill amount","101");await fill("Tip base (optional, before tax)","");await click("10%");await click("Calculate tip and split");await result("tip-total","JPY 111");await result("tip-split","3 × JPY 37");console.log("PASS tip base, exact allocation and zero-decimal currency");
  await page.setViewportSize({width:1280,height:900});for(const slug of ["invoice-generator","work-hours-calculator","tip-calculator"])await open(slug);
+ for(const width of [390,768,1024,1280]){
+  await page.setViewportSize({width,height:900});await page.goto(origin+"/business");await page.getByRole("heading",{level:1}).waitFor();await page.waitForTimeout(250);await noOverflow();
+  assert.ok(await page.getByRole("link",{name:"Create a quotation or invoice",exact:true}).isVisible());
+ }
+ await page.getByRole("link",{name:"Share your interest",exact:true}).click();await page.waitForURL(origin+"/contact?inquiry=premium-business");
+ await page.locator("#contact-inquiry").waitFor();
+ assert.equal(await page.locator("#contact-inquiry").inputValue(),"premium-business");assert.equal(await page.locator("#contact-subject").inputValue(),"JamaicaTools premium business tools");
+ assert.ok(await page.getByText(/product research, not a subscription or purchase/).isVisible());await noOverflow();
+ console.log("PASS business hub, four responsive widths and premium inquiry preparation");
  assert.deepEqual(errors,[]);assert.ok(blocked.every(url=>url.startsWith("https://pagead2.googlesyndication.com/")||url.startsWith("https://www.googletagmanager.com/")),JSON.stringify(blocked));
  console.log("PASS responsive pages, no uncaught errors or external tool processing requests");
 }finally{await browser.close().catch(()=>{});server.close();}

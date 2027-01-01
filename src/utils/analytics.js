@@ -1,3 +1,4 @@
+import { businessActionRoutes } from "./businessAnalytics.js";
 // Explicit, first-party opt-in for the GA4 destination. This does not change
 // the existing AdSense message or advertising consent choices.
 const SITE_ORIGIN = "https://jamaicatools.com";
@@ -151,6 +152,15 @@ export function createAnalyticsController({ browser, document, measurementId, ro
       }
       browser.gtag("consent", "update", { analytics_storage: "granted" });
       sync();
+    },
+    trackBusinessAction(action) {
+      // Never queue an interaction for later delivery. It must occur on a
+      // known canonical page while consent is active and the tag is ready.
+      if (!Object.hasOwn(businessActionRoutes, action) || !consented || !loaded || !configured ||
+          route?.pathname !== businessActionRoutes[action] || browser[disableKey]) return;
+      const fields = pageFields();
+      if (!fields || lastPage !== fields.page_location) return;
+      browser.gtag("event", "business_action", { send_to: measurementId, action_name: action, ...fields });
     },
     navigate({ pathname, search = "", hash = "" }) {
       route = { pathname, search, hash };

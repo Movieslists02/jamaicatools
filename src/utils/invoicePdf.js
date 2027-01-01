@@ -3,6 +3,8 @@ import { calculateInvoice, formatMoney } from "./businessTools.js";
 // with the browser's installed fonts, as high-resolution transparent images.
 export async function createInvoicePDF(input) {
   const invoice = calculateInvoice(input);
+  const isQuote = invoice.documentType === "quote";
+  const label = isQuote ? "Quotation" : "Invoice";
   const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
   const doc = await PDFDocument.create();
   const regular = await doc.embedFont(StandardFonts.Helvetica);
@@ -54,11 +56,11 @@ export async function createInvoicePDF(input) {
   }
   async function addPage() {
     page=doc.addPage([w,h]);y=h-48;
-    await draw("INVOICE",left,y,25,bold,green);
+    await draw(label.toUpperCase(),left,y,25,bold,green);
     await draw("JamaicaTools",right,y+5,9,regular,muted,"right");
     y-=21;
-    for(const part of wrap("Invoice #"+invoice.number,515,11,bold)) {await draw(part,left,y,11,bold);y-=15;}
-    await draw("Issued: "+invoice.date+(invoice.due?"   |   Due: "+invoice.due:""),left,y,10,regular,muted);y-=27;
+    for(const part of wrap(label+" #"+invoice.number,515,11,bold)) {await draw(part,left,y,11,bold);y-=15;}
+    await draw("Issued: "+invoice.date+(invoice.due?"   |   "+(isQuote?"Valid until: ":"Due: ")+invoice.due:""),left,y,10,regular,muted);y-=27;
   }
   async function ensure(space) { if(y-space<bottom) await addPage(); }
   async function block(title, value, font=regular, size=11) {
@@ -75,7 +77,7 @@ export async function createInvoicePDF(input) {
   }
   await addPage();
   await block("FROM",invoice.seller+(invoice.sellerDetails?"\n"+invoice.sellerDetails:""));
-  await block("BILL TO",invoice.customer+(invoice.customerDetails?"\n"+invoice.customerDetails:""));
+  await block(isQuote?"QUOTE TO":"BILL TO",invoice.customer+(invoice.customerDetails?"\n"+invoice.customerDetails:""));
   await tableHeader();
   for(const item of invoice.items) {
     const lines=wrap(item.description,235,10);const rowHeight=lines.length*14+13;
@@ -86,20 +88,20 @@ export async function createInvoicePDF(input) {
     for(const part of lines) {await draw(part,left+7,y,10);y-=14;}
     page.drawLine({start:{x:left,y:y+1},end:{x:right,y:y+1},thickness:.6,color:line});y-=13;
   }
-  const totals=[["Subtotal",invoice.subtotal],["Discount ("+invoice.discountRate+"%)",invoice.discount],["Tax ("+invoice.taxRate+"%)",invoice.tax],["Invoice total",invoice.total],["Amount paid",invoice.paid],["Balance due",invoice.balance]];
+  const totals=[["Subtotal",invoice.subtotal],["Discount ("+invoice.discountRate+"%)",invoice.discount],["Tax ("+invoice.taxRate+"%)",invoice.tax],[isQuote?"Quotation total":"Invoice total",invoice.total],...(isQuote?[]:[["Amount paid",invoice.paid],["Balance due",invoice.balance]])];
   await ensure(155);y-=12;
   for(const [label,amount] of totals) {
-    const strong=label==="Balance due"||label==="Invoice total";
+    const strong=label==="Balance due"||label==="Invoice total"||label==="Quotation total";
     await draw(label,288,y,strong?12:10,strong?bold:regular,strong?green:muted);
     await draw(formatMoney(amount,invoice.currency),right,y,strong?12:11,strong?bold:regular,strong?green:dark,"right");
     y-=21;
   }
-  y-=8;await block("PAYMENT NOTES / TERMS",invoice.notes);
+  y-=8;await block(isQuote?"QUOTATION TERMS":"PAYMENT NOTES / TERMS",invoice.notes);
   const pages=doc.getPages();
   for(let i=0;i<pages.length;i++) {
     page=pages[i];page.drawLine({start:{x:left,y:35},end:{x:right,y:35},thickness:.6,color:line});
-    await draw("Invoice • "+(i+1)+" / "+pages.length,right,22,9,regular,muted,"right");
+    await draw(label+" • "+(i+1)+" / "+pages.length,right,22,9,regular,muted,"right");
   }
-  doc.setTitle("Invoice");doc.setCreator("JamaicaTools");
+  doc.setTitle(label);doc.setCreator("JamaicaTools");
   return doc.save();
 }

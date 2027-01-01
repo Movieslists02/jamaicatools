@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import tools from "../../data/tools.js";
 import blogPosts from "../../data/blogPosts.js";
+import { BUSINESS_ACTION_EVENT } from "../../utils/businessAnalytics.js";
 import { createAnalyticsController } from "../../utils/analytics.js";
 import {
   CONSENT_STORAGE_KEY,
@@ -12,6 +13,7 @@ import {
 const routes = new Map([
   ["/", "JamaicaTools"],
   ["/tools", "Tools"],
+  ["/business", "Business Tools"],
   ["/blog", "Blog"],
   ["/about", "About"],
   ["/contact", "Contact"],
@@ -53,10 +55,16 @@ export default function ConsentAwareAnalytics() {
       if (event.key === CONSENT_STORAGE_KEY || event.key === null) syncConsent();
     };
 
+    const onBusinessAction = event => {
+      syncConsent();
+      analytics.trackBusinessAction(event.detail);
+    };
+    window.addEventListener(BUSINESS_ACTION_EVENT, onBusinessAction);
     window.addEventListener(CONSENT_UPDATED_EVENT, onConsent);
     window.addEventListener("storage", onStorage);
     syncConsent();
     return () => {
+      window.removeEventListener(BUSINESS_ACTION_EVENT, onBusinessAction);
       window.removeEventListener(CONSENT_UPDATED_EVENT, onConsent);
       window.removeEventListener("storage", onStorage);
     };

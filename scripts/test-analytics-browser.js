@@ -104,6 +104,25 @@ try {
   await waitForViews(page, 1);
   assert.equal(requests, 3);
   assert.ok((await views(page)).every((event) => !event.page_location.includes("?")));
+  const actions=tab=>tab.evaluate(()=>(window.dataLayer||[]).map(x=>Array.from(x)).filter(x=>x[0]==="event"&&x[1]==="business_action").map(x=>x[2]));
+  await page.goto(site + "/business");
+  await waitForViews(page,1);
+  await page.getByRole("link",{name:"Share your interest",exact:true}).click();
+  await page.waitForURL(site + "/contact?inquiry=premium-business");
+  assert.equal((await actions(page)).length,1);
+  assert.equal((await actions(page))[0].action_name,"premium_interest_opened");
+  await page.goto(site+"/tools/tip-calculator");
+  await waitForViews(page,1);
+  await page.getByLabel("Bill amount",{exact:true}).fill("74.39");
+  await page.getByRole("button",{name:"Calculate tip and split",exact:true}).click();
+  await page.getByTestId("tip-total").waitFor();
+  assert.equal((await actions(page)).length,1);
+  assert.equal((await actions(page))[0].action_name,"bill_split_calculated");
+  assert.ok(!JSON.stringify(await actions(page)).includes("74.39"));
+  await page.getByRole("button",{name:"Cookie Settings",exact:true}).click();
+  await page.getByRole("button",{name:"Reject Optional",exact:true}).click();
+  await page.getByRole("button",{name:"Calculate tip and split",exact:true}).click();
+  assert.equal((await actions(page)).length,1);
   assert.deepEqual(errors, []);
   console.log("PASS no GA tag before consent, reject, optional-only grant, SPA page views, cross-tab withdrawal, query exclusion and reload persistence.");
 } finally {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateInvoice, calculateTip, calculateHours, formatMoney, timesheetCSV, decimalHours } from "../businessTools";
+import { calculateInvoice, calculateTip, calculateHours, formatMoney, timesheetCSV, decimalHours, convertQuotationDraft, billableHoursQuantity } from "../businessTools";
 import { createInvoicePDF } from "../invoicePdf";
 import { PDFDocument } from "pdf-lib";
 
@@ -63,5 +63,36 @@ describe("timesheet",()=>{
   it("treats equal endpoints as zero or a full overnight day",()=>{
     const rows=week();rows[0]={start:"09:00",end:"09:00"};expect(calculateHours(rows).total).toBe(0);
     rows[0].overnight=true;expect(calculateHours(rows).total).toBe(1440);
+  });
+});
+
+describe("quotation and timesheet workflows",()=>{
+  const quote={...invoice,documentType:"quote",number:"Q-001",paid:"",notes:"Valid for 14 days."};
+  it("calculates and exports a quotation rather than a payment demand",async()=>{
+    const result=calculateInvoice(quote);
+    expect(result.documentType).toBe("quote");
+    expect(result.total).toBe(37800n);
+    const pdf=await PDFDocument.load(await createInvoicePDF(quote));
+    expect(pdf.getTitle()).toBe("Quotation");
+    expect(pdf.getPageCount()).toBe(1);
+  });
+  it("rejects payments, bad document types and invalid validity dates",()=>{
+    for(const override of [{paid:"1"},{documentType:"receipt"},{due:"2026-01-01"}])expect(()=>calculateInvoice({...quote,...override})).toThrow();
+  });
+  it("creates a fresh invoice draft without quote-only information and leaves source intact",()=>{
+    const draft=convertQuotationDraft(quote);
+    expect(draft).toMatchObject({documentType:"invoice",number:"",date:"",due:"",notes:"",paid:"",seller:quote.seller,customer:quote.customer,items:quote.items,currency:quote.currency});
+    expect(draft.items).not.toBe(quote.items);
+    expect(draft.items[0]).not.toBe(quote.items[0]);
+    expect(quote.number).toBe("Q-001");
+    expect(()=>convertQuotationDraft(invoice)).toThrow();
+    expect(()=>calculateInvoice(draft)).toThrow();
+    expect(calculateInvoice({...draft,number:"INV-002",date:"2027-01-02"}).total).toBe(37800n);
+  });
+  it("transfers positive worked minutes with explicit three-decimal rounding",()=>{
+    expect(billableHoursQuantity(1350)).toBe("22.500");
+    expect(billableHoursQuantity(1)).toBe("0.017");
+    expect(billableHoursQuantity(10080)).toBe("168.000");
+    for(const value of [0,-1,10081,1.5,Infinity,"60",undefined])expect(()=>billableHoursQuantity(value)).toThrow();
   });
 });

@@ -55,7 +55,7 @@ function Header() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex">
+          <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
             {navigation.map((link) => (
               <NavLink
                 key={link.path}
@@ -88,14 +88,14 @@ function Header() {
                   }
                   placeholder="Search tools..."
                   autoComplete="off"
-                  className="w-48 rounded-full border border-slate-300 py-2 pl-11 pr-4 text-sm outline-none transition focus:border-green-700 focus:ring-4 focus:ring-green-100 xl:w-56"
+                  className="w-40 rounded-full border border-slate-300 py-2 pl-11 pr-4 text-sm outline-none transition focus:border-green-700 focus:ring-4 focus:ring-green-100 xl:w-56"
                 />
               </div>
             </form>
 
             <Link
               to="/tools"
-              className="whitespace-nowrap rounded-full bg-green-700 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-green-800"
+              className="hidden whitespace-nowrap rounded-full bg-green-700 xl:inline-flex px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-green-800"
             >
               Browse Tools
             </Link>

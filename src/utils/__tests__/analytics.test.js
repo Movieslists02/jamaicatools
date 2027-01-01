@@ -5,7 +5,7 @@ import {
 } from "../cookiePreferences.js";
 
 const measurementId = "G-TEST123456";
-const routes = new Map([["/", "JamaicaTools"], ["/tools/loan-calculator", "Loan Calculator"]]);
+const routes = new Map([["/", "JamaicaTools"], ["/tools/loan-calculator", "Loan Calculator"], ["/business","Business Tools"], ["/tools/invoice-generator","Invoice Generator"]]);
 
 function setup(options = {}) {
   const tags = [], commands = [], cookies = [];
@@ -154,5 +154,42 @@ describe("versioned consent storage", () => {
   it("fails closed on blocked or invalid storage", () => {
     expect(readStoredConsent({ localStorage: { getItem: () => { throw new Error("blocked"); } } })).toBeNull();
     expect(readStoredConsent({ localStorage: { getItem: () => "<invalid>" } })).toBeNull();
+  });
+});
+
+describe("business action measurement", () => {
+  it("counts only static permitted actions on the matching canonical page after opt-in", () => {
+    const {controller,tags,events}=setup();
+    controller.navigate({pathname:"/tools/invoice-generator"});
+    controller.trackBusinessAction("invoice_calculated");
+    controller.setConsent(true);
+    controller.trackBusinessAction("invoice_calculated");
+    expect(events()).toHaveLength(0);
+    tags[0].onload();
+    controller.trackBusinessAction("invoice_calculated");
+    controller.trackBusinessAction("premium_interest_opened");
+    controller.trackBusinessAction("private customer name");
+    controller.trackBusinessAction({action:"invoice_calculated",amount:123});
+    controller.trackBusinessAction("toString");
+    const actions=events().filter(event=>event[1]==="business_action");
+    expect(actions).toHaveLength(1);
+    expect(actions[0][2]).toEqual({send_to:measurementId,action_name:"invoice_calculated",page_location:"https://jamaicatools.com/tools/invoice-generator",page_title:"Invoice Generator",page_referrer:"https://jamaicatools.com/tools/invoice-generator"});
+  });
+  it("drops actions on query/hash routes and immediately stops after withdrawal",()=>{
+    const {controller,tags,events}=setup();
+    controller.navigate({pathname:"/business",search:"?private=secret"});
+    controller.setConsent(true);
+    controller.trackBusinessAction("premium_interest_opened");
+    expect(tags).toHaveLength(0);
+    controller.navigate({pathname:"/business"});
+    tags[0].onload();
+    controller.trackBusinessAction("premium_interest_opened");
+    controller.navigate({pathname:"/business",hash:"#private"});
+    controller.trackBusinessAction("premium_interest_opened");
+    controller.navigate({pathname:"/business"});
+    controller.setConsent(false);
+    controller.trackBusinessAction("premium_interest_opened");
+    expect(events().filter(event=>event[1]==="business_action")).toHaveLength(1);
+    expect(JSON.stringify(events())).not.toMatch(/private|secret/);
   });
 });

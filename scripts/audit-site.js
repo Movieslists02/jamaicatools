@@ -8,6 +8,7 @@ const SITE_URL = "https://jamaicatools.com";
 const REQUIRED_STATIC_ROUTES = [
   "/",
   "/tools",
+  "/business",
   "/blog",
   "/about",
   "/contact",

@@ -1,3 +1,4 @@
+import BusinessPathways from "../components/home/BusinessPathways";
 import Hero from "../components/home/Hero";
 import SEO from "../components/seo/SEO";
 import StructuredData from "../components/seo/StructuredData";
@@ -13,7 +14,7 @@ function Home() {
     <>
       <SEO
         title="Free Online Tools for Jamaica and the World"
-        description="Free invoice generator, timesheet calculator, QR code generator, PDF and image tools, and Jamaican financial calculators."
+        description="Free invoice and quotation generator, timesheet calculator, QR code generator, PDF and image tools, and Jamaican financial calculators."
         canonical="/"
         keywords={[
           "Jamaica online tools",
@@ -60,6 +61,7 @@ function Home() {
       />
       <Hero />
       <SearchBar />
+      <BusinessPathways />
       <Categories />
       <EverydayToolsHome />
       <FeaturedTools />

@@ -4,6 +4,7 @@ import MainLayout from "../layouts/MainLayout";
 
 
 const LazyHome = lazy(() => import("../pages/Home"));
+const LazyBusiness = lazy(() => import("../pages/Business"));
 const LazyTools = lazy(() => import("../pages/Tools"));
 const LazyToolDetails = lazy(() => import("../pages/ToolDetails"));
 const LazyBlog = lazy(() => import("../pages/Blog"));
@@ -43,6 +44,7 @@ function PageLoader() {
 function AppRoutes({ pages = {} }) {
   const Home = pages.Home || LazyHome;
   const Tools = pages.Tools || LazyTools;
+  const Business = pages.Business || LazyBusiness;
   const ToolDetails = pages.ToolDetails || LazyToolDetails;
   const Blog = pages.Blog || LazyBlog;
   const BlogPost = pages.BlogPost || LazyBlogPost;
@@ -64,6 +66,7 @@ function AppRoutes({ pages = {} }) {
           <Route path="/" element={<Home />} />
 
           <Route path="/tools" element={<Tools />} />
+          <Route path="/business" element={<Business />} />
           <Route path="/tools/:slug" element={<ToolDetails />} />
 
           <Route path="/blog" element={<Blog />} />

@@ -8,6 +8,10 @@ const navigation = [
     path: "/tools",
   },
   {
+    name: "Business",
+    path: "/business",
+  },
+  {
     name: "Blog",
     path: "/blog",
   },

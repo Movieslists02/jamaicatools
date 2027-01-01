@@ -13,7 +13,7 @@ function Hero() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-          Create invoices, calculate work hours, generate QR codes, work with documents and images, or explore our Jamaican financial calculators.
+          Create quotations and invoices, calculate work hours, generate QR codes, work with documents and images, or explore our Jamaican financial calculators.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -25,10 +25,10 @@ function Hero() {
           </Link>
 
           <Link
-            to="/blog"
+            to="/business"
             className="rounded-full border border-slate-300 px-7 py-3 font-semibold text-slate-700 hover:border-green-700 hover:text-green-700"
           >
-            Read the Blog
+            For Businesses
           </Link>
         </div>
       </div>

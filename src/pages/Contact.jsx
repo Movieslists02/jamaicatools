@@ -1,6 +1,6 @@
 import { useState } from "react";
 import SEO from "../components/seo/SEO";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   FiAlertCircle,
   FiArrowRight,
@@ -34,6 +34,10 @@ const INQUIRY_OPTIONS = [
     label: "Business or Partnership Inquiry",
   },
   {
+    value: "premium-business",
+    label: "Premium Business Tool Interest",
+  },
+  {
     value: "privacy",
     label: "Privacy or Data Question",
   },
@@ -48,7 +52,7 @@ const contactReasons = [
     icon: FiTool,
     title: "Suggest a Tool",
     description:
-      "Tell us about a calculator, converter or digital utility that would be helpful to people in Jamaica or the Caribbean.",
+      "Tell us about a calculator, converter or digital utility that would be helpful to people in Jamaica and worldwide.",
   },
   {
     icon: FiAlertCircle,
@@ -92,7 +96,9 @@ function encodeFormData(formData) {
 }
 
 function Contact() {
-  const [formData, setFormData] = useState(initialForm);
+  const [searchParams] = useSearchParams();
+  const premiumInterest = searchParams.get("inquiry") === "premium-business";
+  const [formData, setFormData] = useState(()=>premiumInterest?{...initialForm,inquiry:"premium-business",subject:"JamaicaTools premium business tools"}:initialForm);
   const [fieldErrors, setFieldErrors] = useState({});
   const [submissionError, setSubmissionError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -340,6 +346,7 @@ function Contact() {
                     </div>
                   </div>
 
+                  {premiumInterest && <p className="mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-900">Tell us which proposed premium feature would help your business, and how you would use it. This is product research, not a subscription or purchase. Do not include customer records or payment details.</p>}
                   <form
                     name="jamaicatools-contact"
                     method="POST"

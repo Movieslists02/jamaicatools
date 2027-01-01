@@ -16,6 +16,11 @@ const STATIC_PAGES = [
     priority: "0.9",
   },
   {
+    path: "/business",
+    changeFrequency: "weekly",
+    priority: "0.9",
+  },
+  {
     path: "/blog",
     changeFrequency: "weekly",
     priority: "0.8",

@@ -40,6 +40,7 @@ const toolCategories = [
 ];
 
 const companyLinks = [
+  { name: "Business Tools", path: "/business" },
   {
     name: "About",
     path: "/about",
